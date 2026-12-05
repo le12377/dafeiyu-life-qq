@@ -47,7 +47,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 ## 第 2 章 · 装登 QQ 的工具（NapCat）
 
-> ⚠️ **新版说明：NapCat 官方发布页已清空可下载的 Release，按下面视频流程装不下来。新装直接用一键启动包的 LLBot（默认 `native` 模式自动下载官方 QQNT，免 Auth Token；无头纯协议加 `--llbot-mode direct`；同时内置绿色版 `llama-server` + `bge-m3`，免装 Ollama；见 [README 顶部](../README.md) / [Releases](https://github.com/le12377/dafeiyu-life-qq/releases)）。本章其余内容保留为视频原流程 + 本机已有 NapCat（NapCat.52230.Shell）的实际记录。**
+> ⚠️ **新版说明：NapCat 官方发布页已清空可下载的 Release，按下面视频流程装不下来。新装直接用一键启动包的 LLBot（默认 `native` 模式自动下载官方 QQNT；无头纯协议加 `--llbot-mode direct`；两种模式都要免费 Auth Token，去 auth.luckylillia.com 微信注册申请 API；同时内置绿色版 `llama-server` + `bge-m3`，免装 Ollama；见 [README 顶部](../README.md) / [Releases](https://github.com/le12377/dafeiyu-life-qq/releases)）。本章其余内容保留为视频原流程 + 本机已有 NapCat（NapCat.52230.Shell）的实际记录。**
 
 **视频原流程**
 

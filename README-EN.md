@@ -4,7 +4,7 @@
 >
 > **One-click starter (zero prerequisites, start here):** [Windows (`dafeiyu-life-qq-win.zip`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Linux (`dafeiyu-life-qq-linux.tar.gz`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Skill Package (`dafeiyu-life-skills.zip`, 47 files)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Releases](https://github.com/le12377/dafeiyu-life-qq/releases)
 > - **Zero prerequisites**: Extract to an ASCII-only path without spaces and run `start.bat` / `./start.sh` — auto-bootstraps `uv` + Python 3.12, Git-less zip fallback, portable `llama-server` + `bge-m3`, and Windows VC++ 14.40+ auto-fix.
-> - **Auto-wired core**: AstrBot + LLBot (`native` mode by default, no Auth Token; add `--llbot-mode direct` for headless pure protocol with a free Auth Token) + free NVIDIA API (or DeepSeek), with optional Breeze-TTS-2 and ComfyUI.
+> - **Auto-wired core**: AstrBot + LLBot (`native` mode by default; add `--llbot-mode direct` for headless pure protocol; both modes need a free Auth Token — register with WeChat at auth.luckylillia.com) + free NVIDIA API (or DeepSeek), with optional Breeze-TTS-2 and ComfyUI.
 > - **Headless / AI Agent deploy**: `./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <main QQ> --bot-qq <bot QQ>`
 >
 > Note: NapCat's official repo no longer provides downloadable releases, so fresh installs use LLBot; existing local NapCat installs still work as-is. Always log the bot into a separate spare QQ account — reserve your main QQ for owner/admin only.
@@ -327,7 +327,7 @@ Assembly order:
 
 Hard-won rules from running this stack daily:
 - **Prove text + memory before touching voice or image**: get ①②③④ running with the one-click starter, watch her send her first short QQ reply and pass the 1024-dim `doctor` check before pulling 15+ GB of voice/image weights and GPU dependencies. Turning everything on day one turns every bug into a guessing game between network, config, and VRAM.
-- **Pick the right QQ mode upfront**: if official QQ is already installed, use default `native` mode (no Auth Token needed); on fresh machines or headless Linux servers, go straight to `--llbot-mode direct` (zero QQ client install, just grab a free Auth Token).
+- **Pick the right QQ mode upfront**: if official QQ is already installed, use default `native` mode; on fresh machines or headless Linux servers, go straight to `--llbot-mode direct` (zero QQ client install). Either way, grab a free Auth Token first — register with WeChat at auth.luckylillia.com and apply for the API.
 - **Two non-negotiable rules**: extract to an **ASCII-only path without spaces** to dodge half of all hook failures, and keep the bot on a **separate spare QQ account** with your main QQ strictly in admin/whitelist.
 
 | Item | Minimum |

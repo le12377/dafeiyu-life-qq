@@ -10,7 +10,7 @@ LLBot 负责把机器人小号 QQ 接入 OneBot v11 接口，默认通过一键�
 |---|---|
 | **LLBot 仓库主页** | https://github.com/LuckyLilliaDev/LuckyLilliaBot |
 | **LLBot 发布页** | https://github.com/LuckyLilliaDev/LuckyLilliaBot/releases |
-| **免费 Auth Token（仅 `direct` 模式需要）** | https://auth.luckylillia.com |
+| **免费 Auth Token（两种模式都要，微信注册申请 API）** | https://auth.luckylillia.com |
 
 ## 1. 推荐装法：直接走一键启动包
 
@@ -26,7 +26,7 @@ LLBot 负责把机器人小号 QQ 接入 OneBot v11 接口，默认通过一键�
 
 ## 2. 模式选择
 
-- **`native`（默认）**：桥接官方 QQNT 客户端，**不需要 Auth Token**，直接在 QQ 客户端扫码登录小号。
+- **`native`（默认）**：桥接官方 QQNT 客户端，直接在 QQ 客户端扫码登录小号；首次使用也要先领免费 Auth Token（去 `https://auth.luckylillia.com` 微信注册申请 API），在 `setup` 时填入或启动后在自动弹出的 `http://127.0.0.1:3080` 页面里填入。
 - **`direct`（无头纯协议）**：免装官方 QQ 客户端，零 UAC 弹窗，适合干净裸机和无桌面 Linux 服务器。前往 `https://auth.luckylillia.com` 领取免费 Auth Token，在 `setup` 时填入或启动后在自动弹出的 `http://127.0.0.1:3080` 页面里填入并扫码。
 
 ## 3. Linux 慢网提示
