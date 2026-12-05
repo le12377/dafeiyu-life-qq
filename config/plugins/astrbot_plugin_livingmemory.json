@@ -7,7 +7,7 @@
   },
   "provider_settings": {
     "embedding_provider_id": "大肥鱼记忆-本机",
-    "llm_provider_id": "deepseek-responses/deepseek-v4.1-flash",
+    "llm_provider_id": "<YOUR_DEEPSEEK_PROVIDER_ID>",
     "llm_stream_mode": "auto"
   },
   "session_manager": {

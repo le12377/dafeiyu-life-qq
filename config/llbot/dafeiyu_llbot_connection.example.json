@@ -1,0 +1,12 @@
+{
+  "ws_reverse_url": "ws://127.0.0.1:6199/ws",
+  "ws_reverse_token": "<REDACTED:ws-reverse-token>",
+  "webui_port": 3080,
+  "ntqq_mode": "native",
+  "ntqq_qq_path": "",
+  "ntqq_account": "<BOT_QQ>",
+  "plugins": [
+    "@luckylillia-dev/plugin-nt-protocol",
+    "@luckylillia-dev/plugin-onebot11"
+  ]
+}

@@ -47,7 +47,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 ## 第 2 章 · 装登 QQ 的工具（NapCat）
 
-> ⚠️ **2026-12-05 注：NapCat 官方发布页已无可下载的安装包（Release 已清空），按下面视频流程已装不下来。新用户请直接用一键启动包（LLBot，见 [README 顶部](../README.md) / [v1.4 发布页](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)）；本章其余内容保留为视频原流程 + 本机实际的记录（本机仍在用 NapCat.52230.Shell）。**
+> ⚠️ **新版说明：NapCat 官方发布页已清空可下载的 Release，按下面视频流程装不下来。新装直接用一键启动包的 LLBot（默认 `native` 模式自动下载官方 QQNT，免 Auth Token；无头纯协议加 `--llbot-mode direct`；同时内置绿色版 `llama-server` + `bge-m3`，免装 Ollama；见 [README 顶部](../README.md) / [Releases](https://github.com/le12377/dafeiyu-life-qq/releases)）。本章其余内容保留为视频原流程 + 本机已有 NapCat（NapCat.52230.Shell）的实际记录。**
 
 **视频原流程**
 
@@ -72,7 +72,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 视频没说但要注意：解压路径**不能带中文或空格**，否则注入 hook 那一步容易失败。
 
-详细步骤见 [install/napcat.md](install/napcat.md)。
+详细步骤见 [install/llbot.md](install/llbot.md)。
 
 ---
 
@@ -289,12 +289,12 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
   "platform_settings": {
     "enable_id_white_list": true,
     "id_whitelist": [
-      "大肥鱼:FriendMessage:2260471619",
+      "大肥鱼:FriendMessage:<OWNER_QQ>",
       "大肥鱼:FriendMessage:<GUEST-A>",
       "大肥鱼:FriendMessage:<GUEST-B>"
     ]
   },
-  "admins_id": ["2260471619"]
+  "admins_id": ["<OWNER_QQ>"]
 }
 ```
 
@@ -337,7 +337,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 7. 跑完会列出每一项有没有成功
    - **哪一项打了叉，按照内行的提示再双击一次就行**
 8. 最后在 QQ 上给它发一条 **`/reset`**，把刚才那段客服对话清理掉
-9. 再随便跟它说一句话，回复应该就比较正常了
+9. 再随便跟它说一句话，回复就会恢复正常
 10. 它回消息会配表情包 —— 包里自带两套：**蓝色大肥鱼 157 张** + **DeepSeek 二创 174 张**
 11. 语音也是正常通的
 
@@ -494,7 +494,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 |---|---|
 | 抖音私信 | AstrBot 有插件，但别人实测**大约 10 分钟就会弹手机号验证** |
 | B 站 | 风控加强了，登录小号要实名认证，作者没实测成功 |
-| 微信 | 官方通道只能你跟他聊、**不能发语音、不能主动找你**；桌面模拟会触发微信风控，可能限流或掉登录 |
+| 微信 | 官方通道只能你跟他聊、**不能发语音、不能主动找你**；桌面模拟会触发微信风控，直接限流或掉登录 |
 
 ---
 

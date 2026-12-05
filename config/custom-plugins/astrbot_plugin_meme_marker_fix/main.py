@@ -68,8 +68,10 @@ class MemeMarkerFix(Star):
         n = 0
         for msg in getattr(req, "contexts", None) or []:
             if isinstance(msg, dict) and msg.get("role") == "assistant":
-                _, changed = _fix_content(msg.get("content"))
-                n += changed
+                new_content, changed = _fix_content(msg.get("content"))
+                if changed:
+                    msg["content"] = new_content
+                    n += 1
         if n:
             logger.info(f"[meme_marker_fix] 历史里有 {n} 条回复的标记不成对，已补齐")
 

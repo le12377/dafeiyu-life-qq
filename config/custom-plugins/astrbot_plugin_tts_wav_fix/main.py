@@ -14,6 +14,7 @@ QQ 拿到的语音时长变成天文数字，进度条乱跳、放一半就停�
 import asyncio
 import os
 import struct
+from urllib.parse import urlparse
 
 import httpx
 
@@ -90,8 +91,13 @@ def install_patch() -> bool:
     if getattr(ProviderOpenAITTSAPI, _PATCH_FLAG, False):
         return True
 
+    _orig_get_audio = ProviderOpenAITTSAPI.get_audio
+
     async def get_audio(self, text: str) -> str:
         base = str(self.client.base_url).rstrip("/")
+        host = (urlparse(base).hostname or "").lower()
+        if host not in ("127.0.0.1", "localhost", "::1", "host.docker.internal", "172.30.240.1"):
+            return await _orig_get_audio(self, text)
         url = base + "/audio/speech"
         temp_dir = get_astrbot_temp_path()
 
@@ -149,7 +155,7 @@ def install_patch() -> bool:
 
 @register(
     "astrbot_plugin_tts_wav_fix",
-    "<SELF>",
+    "le12377",
     "修正流式 TTS 的 WAV 头，并在句尾被吞时换 seed 重新生成",
     "v0.2.0",
 )

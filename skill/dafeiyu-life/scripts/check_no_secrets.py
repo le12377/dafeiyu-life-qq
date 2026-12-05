@@ -22,18 +22,22 @@ import re
 import sys
 
 PATTERNS = [
-    ("sk-api-key", re.compile(r"\bsk-[A-Za-z0-9]{20,}")),
-    ("nvapi-key", re.compile(r"\bnvapi-[A-Za-z0-9]{20,}")),
-    ("bearer-token", re.compile(r"Bearer\s+(?!<REDACTED)[A-Za-z0-9]{20,}")),
+    ("sk-api-key", re.compile(r"\bsk-[A-Za-z0-9_\-]{20,}")),
+    ("nvapi-key", re.compile(r"\bnvapi-[A-Za-z0-9_\-]{20,}")),
+    ("bearer-token", re.compile(r"Bearer\s+(?!<REDACTED)[A-Za-z0-9_\-]{20,}")),
     ("pbkdf2-hash", re.compile(r"pbkdf2_sha256\$(?!<)[\w$]{10,}")),
     ("hex-secret", re.compile(r"\b[0-9a-f]{32,}\b")),
     ("sessdata-cookie", re.compile(
         r"sessdata[\"']?\s*[:=]\s*[\"']?(?!<REDACTED)[A-Za-z0-9%*_\-]{12,}", re.I)),
     ("quoted-secret-field", re.compile(
         r'"(?:api_key|apikey|token|password|secret|refresh_token|access_key|'
-        r'secret_access_key|jwt_secret|ws_reverse_token)"'
+        r'secret_access_key|jwt_secret|ws_reverse_token|napcat_webui_token|'
+        r'llbot_auth_token|llbot_webui_token|astrbot_initial_password|'
+        r'nvidia_api_key|deepseek_api_key)"'
         r'\s*:\s*"(?!<REDACTED|%|unused|ollama|auto|local)[A-Za-z0-9$+/=_\-]{16,}"',
         re.I)),
+    ("env-dashboard-password", re.compile(
+        r'ASTRBOT_DASHBOARD_INITIAL_PASSWORD\s*=\s*(?!\$\{|"新密码"|<)[A-Za-z0-9$+/=_\-]{8,}')),
 ]
 
 STRICT_PATTERNS = [
@@ -42,8 +46,8 @@ STRICT_PATTERNS = [
     ("bare-qq-number", re.compile(r'(?<!"seed": )(?<![\d<>])\b[1-9]\d{8,9}\b(?![\d>])')),
 ]
 
-SKIP_DIRS = {".git", "__pycache__", "node_modules", ".omx"}
-SKIP_EXTS = {".jpg", ".png", ".wav", ".m4a", ".gif", ".exe", ".dll", ".zip"}
+SKIP_DIRS = {".git", "__pycache__", "node_modules", ".omx", "dafeiyu-runtime", ".dafeiyu", ".pytest_cache", ".mypy_cache"}
+SKIP_EXTS = {".jpg", ".png", ".wav", ".m4a", ".gif", ".exe", ".dll", ".zip", ".pyc"}
 MAX_BYTES = 20 * 1024 * 1024
 
 

@@ -36,7 +36,7 @@
       },
       "autoTimeSync": true
     },
-    "napcat_2260471619.json": {
+    "napcat_<OWNER_QQ>.json": {
       "fileLog": false,
       "consoleLog": true,
       "fileLogLevel": "debug",
@@ -62,7 +62,7 @@
         "websocketClients": []
       }
     },
-    "napcat_protocol_2260471619.json": {
+    "napcat_protocol_<OWNER_QQ>.json": {
       "enable": false,
       "network": {
         "httpServers": [],
@@ -103,7 +103,7 @@
         "maxTimeout": 1800000
       }
     },
-    "onebot11_2260471619.json": {
+    "onebot11_<OWNER_QQ>.json": {
       "network": {
         "httpServers": [],
         "httpSseServers": [],

@@ -1,0 +1,26 @@
+{
+  "os": "Linux (x64, Docker Compose)",
+  "deployment": "docker compose -f assets/config-templates/docker-compose.linux.yml up -d",
+  "astrbot_image": "soulter/astrbot:latest",
+  "napcat_image": "mlikiowa/napcat-docker:latest",
+  "ws_reverse_listen_inside_astrbot": "0.0.0.0:6199",
+  "ws_reverse_url_inside_docker": "ws://astrbot:6199/ws",
+  "host_services": {
+    "ollama_embeddings": "http://host.docker.internal:11434/v1 (model: bge-m3, 1024 dims)",
+    "comfyui_option_b": "http://host.docker.internal:8188",
+    "breeze_tts_option_b": "http://host.docker.internal:8137/v1"
+  },
+  "ports": {
+    "astrbot_dashboard": 6185,
+    "astrbot_ws_reverse": 6199,
+    "napcat_webui": 6099,
+    "ollama": 11434,
+    "comfyui": 8188,
+    "breeze_tts": 8137
+  },
+  "shared_media_mount": "./shared-media:/AstrBot/data/temp (identical path in both containers for local_media_uri)",
+  "qq_accounts": {
+    "owner": "<OWNER_QQ>",
+    "bot": "<BOT_QQ>"
+  }
+}

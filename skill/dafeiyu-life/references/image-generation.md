@@ -1,6 +1,6 @@
 # 本地生图
 
-> **新用户 / 无显卡推荐先看 `SKILL.md` 第 9 步 Option A**：把 `config-templates/mcp_server.agensi.example.json`（`https://mcp.agensi.io/mcp/auth`）直接接进 AstrBot，即可让 QQ 机器人秒级调用 FLUX / GPT Image / Nano Banana 云端出图，省去 12.1 GB 模型下载。下方记录的是需要零边际成本长期挂机时的**本机 ComfyUI 方案**（单张 70–80 秒，全本地无水印）。
+> **新用户 / 无显卡推荐先看 `SKILL.md` 第 3/5 步 Option A**：把 `assets/config-templates/mcp_server.agensi.example.json`（`https://mcp.agensi.io/mcp/auth`）直接接进 AstrBot，即可让 QQ 机器人秒级调用 FLUX / GPT Image / Nano Banana 云端出图，省去 12.1 GB 模型下载。下方记录的是需要零边际成本长期挂机时的**本机 ComfyUI 方案**（单张 70–80 秒，全本地无水印）。
 
 ## 调用链路
 
@@ -29,7 +29,7 @@ MOSS-Image-SFT 模型出图 → outputs/images/*.png
 
 MOSS-Image 架构（ComfyUI 内置支持，不是第三方自定义节点），配合 Qwen3.5 做文本编码、FLUX2 的小 VAE 解码。ComfyUI 用 Desktop 版，监听 8188；模型目录通过 `extra_model_paths` 指向 `ComfyUI-Shared`，多套安装共用一份权重。
 
-## anima_master 配置（完整版见 `config-templates/anima_master.json`）
+## anima_master 配置（完整版见 `assets/config-templates/anima_master.json`）
 
 ```json
 {
@@ -101,7 +101,7 @@ MOSS-Image 架构（ComfyUI 内置支持，不是第三方自定义节点），�
 
 ## 用 Agensi 平台工具代替本机 ComfyUI（AstrBot 云端路径）
 
-如果本机没有 8 GB+ 显存跑 ComfyUI，或嫌下载 12.1 GB 模型太慢，可以直接把 Agensi MCP 接进 AstrBot（`config-templates/mcp_server.agensi.example.json`，使用与 Obsidian 相同的 `npx -y mcp-remote@latest` 桥接 `https://mcp.agensi.io/mcp/auth`）：
+如果本机没有 8 GB+ 显存跑 ComfyUI，或嫌下载 12.1 GB 模型太慢，可以直接把 Agensi MCP 接进 AstrBot（`assets/config-templates/mcp_server.agensi.example.json`，使用与 Obsidian 相同的 `npx -y mcp-remote@latest` 桥接 `https://mcp.agensi.io/mcp/auth`）：
 
 - 生图工具：Nano Banana、GPT Image、FLUX（对应本 skill 的角色自拍/出图需求）；提示词联网查角色外观可使用 Search the web（Exa 或 Tavily）。
 - 计费与体验：完成一次 OAuth 2.1 授权后，AstrBot 即可按次从用户 Agensi 余额调用云端工具（失败不收费），无需单独注册各家 API Key，出图只需几秒钟。

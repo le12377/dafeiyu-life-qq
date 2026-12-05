@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "agensi": {
+      "active": true,
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@latest",
+        "https://mcp.agensi.io/mcp/auth"
+      ]
+    }
+  }
+}
