@@ -94,6 +94,8 @@ python dafeiyu.py sync-persona                  # 手动把 3431 字大肥鱼人
 python dafeiyu.py stop                          # 平滑停止所有已托管服务
 ```
 
+Bundled plugin directories are preserved by default. To intentionally replace one, add `--overwrite-bundled-plugins` to `setup` or `connect`; the old directory is backed up as `<plugin-name>.dafeiyu-backup` (with a numeric suffix if needed).
+
 ---
 
 ## 关于 QQ 协议端双后端（NapCat 归档后的自动方案）

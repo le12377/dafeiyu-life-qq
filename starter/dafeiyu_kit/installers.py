@@ -73,7 +73,6 @@ from .wiring import (
     astrbot_data_dir,
     bind_host_for_local_service,
     ensure_moss_workflow_in_anima_plugin,
-    install_bundled_plugins,
     resolve_breeze_paths,
     resolve_embedding_paths,
 )
@@ -435,7 +434,7 @@ def _venv_python(venv_dir: Path) -> Path:
 
 
 def install_astrbot(profile: UserProfile, env: EnvReport) -> Tuple[bool, str]:
-    """Install AstrBot (Docker or native uv + Python 3.12) and bundled/optional plugins."""
+    """Install AstrBot (Docker or native uv + Python 3.12) and optional plugins; bundled plugins are managed by wire_all."""
     if not profile.components.astrbot:
         return True, "AstrBot 未启用，跳过"
 
@@ -443,10 +442,9 @@ def install_astrbot(profile: UserProfile, env: EnvReport) -> Tuple[bool, str]:
         docker = find_executable(["docker", "docker.exe"])
         if not docker:
             return False, "当前为 Docker 模式，但未找到 docker 命令。"
-        install_bundled_plugins(profile)
         _install_optional_astrbot_plugins(profile)
         info("Docker 模式：镜像将在 `start` 时由 docker compose 拉取并启动。")
-        return True, "AstrBot Docker 目录与插件已准备完成"
+        return True, "AstrBot Docker runtime directory is ready"
 
     astr_dir = Path(profile.astrbot_dir or (Path(profile.runtime_dir) / "astrbot")).resolve()
     profile.astrbot_dir = str(astr_dir)
@@ -455,7 +453,6 @@ def install_astrbot(profile: UserProfile, env: EnvReport) -> Tuple[bool, str]:
         (astr_dir / "main.py").is_file() and (astr_dir.parent / "venv").is_dir()
     ):
         ok(f"复用已有 AstrBot 安装: {astr_dir}")
-        install_bundled_plugins(profile)
         existing_py = next(
             (
                 p
@@ -514,8 +511,6 @@ def install_astrbot(profile: UserProfile, env: EnvReport) -> Tuple[bool, str]:
             return False, "AstrBot Python 依赖安装失败。"
         deps_marker.write_text("ok\n", encoding="utf-8")
 
-    copied = install_bundled_plugins(profile)
-    ok(f"已安装 {len(copied)} 个内置修复插件: {', '.join(copied)}")
     _install_optional_astrbot_plugins(profile, uv_exe=uv, py_exe=py_exe)
     return True, f"AstrBot 原生环境已就绪: {astr_dir}"
 

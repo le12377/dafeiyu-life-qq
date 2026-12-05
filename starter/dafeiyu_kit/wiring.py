@@ -5,10 +5,12 @@ from __future__ import annotations
 import copy
 import datetime
 import json
+import os
 import re
 import shlex
 import shutil
 import sqlite3
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -1369,8 +1371,10 @@ def write_docker_compose(profile: UserProfile) -> Optional[Path]:
     return compose_path
 
 
-def install_bundled_plugins(profile: UserProfile, *, overwrite: bool = True) -> List[str]:
-    """Copy the 5 bundled fix/companion plugins from config/custom-plugins/ or assets/custom-plugins/."""
+def install_bundled_plugins(
+    profile: UserProfile, *, overwrite: bool = False
+) -> Tuple[List[str], List[str]]:
+    """Install bundled plugins without replacing existing directories unless explicitly requested."""
     src_root = _first_existing(
         repo_root() / "config" / "custom-plugins",
         repo_root() / "assets" / "custom-plugins",
@@ -1378,27 +1382,56 @@ def install_bundled_plugins(profile: UserProfile, *, overwrite: bool = True) -> 
     dst_root = astrbot_data_dir(profile) / "plugins"
     dst_root.mkdir(parents=True, exist_ok=True)
     copied: List[str] = []
+    preserved: List[str] = []
     for name in BUNDLED_CUSTOM_PLUGINS:
         src = src_root / name
         if not src.is_dir():
             continue
         dst = dst_root / name
-        if dst.exists():
-            if not overwrite:
-                copied.append(name)
-                continue
+        if (dst.exists() or dst.is_symlink()) and not overwrite:
+            preserved.append(name)
+            continue
+
+        stage_parent = Path(tempfile.mkdtemp(prefix=f".{name}.dafeiyu-stage-", dir=dst_root))
+        stage = stage_parent / name
+        backup: Optional[Path] = None
+        try:
+            shutil.copytree(
+                src,
+                stage,
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.bak"),
+            )
+            if dst.exists() or dst.is_symlink():
+                if not overwrite:
+                    preserved.append(name)
+                    continue
+                backup = dst.with_name(f"{dst.name}.dafeiyu-backup")
+                suffix = 1
+                while backup.exists() or backup.is_symlink():
+                    backup = dst.with_name(f"{dst.name}.dafeiyu-backup-{suffix}")
+                    suffix += 1
+                try:
+                    os.replace(dst, backup)
+                except OSError as exc:
+                    warn(f"Could not back up existing plugin {dst}; leaving it unchanged: {exc}")
+                    preserved.append(name)
+                    continue
+
             try:
-                shutil.rmtree(dst)
-            except OSError as exc:
-                warn(f"插件目录 {dst} 可能被运行中的 AstrBot 占用，跳过覆盖: {exc}")
-                continue
-        shutil.copytree(
-            src,
-            dst,
-            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.bak"),
-        )
-        copied.append(name)
-    return copied
+                os.replace(stage, dst)
+            except OSError as install_exc:
+                if backup is not None and (backup.exists() or backup.is_symlink()):
+                    try:
+                        os.replace(backup, dst)
+                    except OSError as restore_exc:
+                        raise RuntimeError(
+                            f"Plugin install failed and the original directory could not be restored from {backup}: {restore_exc}"
+                        ) from install_exc
+                raise
+            copied.append(name)
+        finally:
+            shutil.rmtree(stage_parent, ignore_errors=True)
+    return copied, preserved
 
 
 def ensure_moss_workflow_in_anima_plugin(profile: UserProfile) -> Optional[Path]:
@@ -1536,7 +1569,7 @@ def sync_persona_to_db(
 def wire_all(
     profile: UserProfile,
     *,
-    overwrite_plugins: bool = True,
+    overwrite_plugins: bool = False,
     force_persona: bool = False,
 ) -> Dict[str, Any]:
     """Validate profile and run all auto-wiring steps idempotently."""
@@ -1547,6 +1580,7 @@ def wire_all(
     summary: Dict[str, Any] = {
         "written_files": [],
         "bundled_plugins": [],
+        "preserved_plugins": [],
         "persona_synced": False,
         "persona_message": "",
     }
@@ -1570,9 +1604,10 @@ def wire_all(
         atomic_write_json(cmd_cfg_path, merged, private=True)
         summary["written_files"].append(str(cmd_cfg_path))
 
-        summary["bundled_plugins"] = install_bundled_plugins(
-            profile, overwrite=overwrite_plugins
-        )
+        (
+            summary["bundled_plugins"],
+            summary["preserved_plugins"],
+        ) = install_bundled_plugins(profile, overwrite=overwrite_plugins)
 
         if profile.components.comfyui:
             am_cfg_path = plugin_cfg_dir / "astrbot_plugin_anima_master_config.json"

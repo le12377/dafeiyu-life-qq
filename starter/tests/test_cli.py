@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 from typing import Dict, Optional
 
@@ -20,6 +23,54 @@ def _mk_key(prefix: str, ch: str, length: int = 24) -> str:
 
 
 class TestCLI(unittest.TestCase):
+    def test_setup_and_connect_forward_explicit_plugin_overwrite(self) -> None:
+        starter_root = REPO_ROOT / "starter"
+        if str(starter_root) not in sys.path:
+            sys.path.insert(0, str(starter_root))
+        from dafeiyu_kit import cli
+
+        summary = {
+            "written_files": [],
+            "bundled_plugins": [],
+            "preserved_plugins": [],
+            "persona_message": "",
+        }
+        with tempfile.TemporaryDirectory(prefix="dafeiyu_cli_plugin_overwrite_") as tmp:
+            runtime = str(Path(tmp) / "runtime")
+            setup_args = cli.build_parser().parse_args(
+                [
+                    "setup",
+                    "--beginner",
+                    "--non-interactive",
+                    "--config-only",
+                    "--skip-network",
+                    "--runtime-dir",
+                    runtime,
+                    "--owner-qq",
+                    "777001",
+                    "--bot-qq",
+                    "777002",
+                    "--overwrite-bundled-plugins",
+                ]
+            )
+            with mock.patch.object(cli, "wire_all", return_value=summary) as wire_all:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(cli.cmd_setup(setup_args), 0)
+            self.assertIs(wire_all.call_args.kwargs["overwrite_plugins"], True)
+
+            connect_args = cli.build_parser().parse_args(
+                [
+                    "connect",
+                    "--runtime-dir",
+                    runtime,
+                    "--overwrite-bundled-plugins",
+                ]
+            )
+            with mock.patch.object(cli, "wire_all", return_value=summary) as wire_all:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(cli.cmd_connect(connect_args), 0)
+            self.assertIs(wire_all.call_args.kwargs["overwrite_plugins"], True)
+
     def setUp(self) -> None:
         self._ptr_path = REPO_ROOT / ".dafeiyu" / "last_runtime.txt"
         self._ptr_backup = (
@@ -236,6 +287,10 @@ class TestCLI(unittest.TestCase):
         self.assertTrue(ns_start.no_browser)
         ns_setup = parser.parse_args(["setup", "--beginner"])
         self.assertTrue(ns_setup.beginner)
+        ns_setup_overwrite = parser.parse_args(["setup", "--overwrite-bundled-plugins"])
+        self.assertTrue(ns_setup_overwrite.overwrite_bundled_plugins)
+        ns_connect_overwrite = parser.parse_args(["connect", "--overwrite-bundled-plugins"])
+        self.assertTrue(ns_connect_overwrite.overwrite_bundled_plugins)
 
         # 3. _maybe_open_service_webuis respects no_browser=True and opens LLBot + AstrBot when interactive desktop
         prof = UserProfile(

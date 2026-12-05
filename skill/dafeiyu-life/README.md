@@ -18,6 +18,8 @@ python3 -B scripts/dafeiyu.py start --no-browser
 python3 -B scripts/dafeiyu.py doctor --json
 ```
 
+Bundled plugin directories are preserved by default. Add `--overwrite-bundled-plugins` to `setup` or `connect` only when you want the packaged copy restored; the old directory is backed up first as `<plugin-name>.dafeiyu-backup` (with a numeric suffix on collisions).
+
 ## Highlights
 
 - **GitHub-first with offline-safe bundled fallback** — always prefers the latest upstream GitHub repo, and falls back automatically to the self-contained Python 3.9+ starter kit (`scripts/dafeiyu.py` + `scripts/dafeiyu_kit/` + `assets/`) if GitHub is unreachable.
