@@ -2,7 +2,7 @@
 
 > **新版一键启动包（零前置软件，新手直接下这个）：** [Windows 版（`dafeiyu-life-qq-win.zip`）](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Linux 版（`dafeiyu-life-qq-linux.tar.gz`）](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [自包含 Skill 包（`dafeiyu-life-skills.zip`，47 文件）](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [全部发布页](https://github.com/le12377/dafeiyu-life-qq/releases)
 > - **双击即装**：解压到纯英文无空格路径，运行 `start.bat` / `./start.sh`；免预装 Python、Git、Ollama（自动补齐 `uv` + Python 3.12、无 Git 自动回退 zip、内置绿色版 `llama-server` + `bge-m3`，Windows 自动修旧版 VC++）。
-> - **默认全连好**：AstrBot + LLBot（默认 `native` 模式免 Auth Token；无头纯协议加 `--llbot-mode direct`，需免费 Auth Token）+ 免费 NVIDIA API（或 DeepSeek），语音与生图按需勾选。
+> - **默认全连好**：AstrBot + LLBot（默认 `native` 模式；无头纯协议加 `--llbot-mode direct`；两种模式都要免费 Auth Token，去 auth.luckylillia.com 微信注册申请）+ 免费 NVIDIA API（或 DeepSeek），语音与生图按需勾选。
 > - **服务器 / Agent 全自动**：`./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <主QQ> --bot-qq <小号QQ>`
 
 > 注：NapCat 官方仓库已清空可下载的 Release，新装一律走 LLBot；电脑里本来就有 NapCat 的照样直接复用。机器人务必用独立小号 QQ 登录，主号只留给管理员和白名单。
@@ -325,7 +325,7 @@ AstrBot 4.29.4（Python 3.12.16）
 
 过来人掏心窝子给几条少走弯路的铁律：
 - **先跑通文字和记忆，再碰语音和生图**：拿一键包先把 ①②③④ 拉起来，亲眼看到她在 QQ 里回出第一句短消息、`doctor` 里的 1024 维向量探活亮绿灯，再去加本地语音和 ComfyUI。一上来全勾满，十几 GB 权重加显卡依赖混在一起，出报错你根本分不清是网络、配置还是显存的问题。
-- **QQ 模式别选拧巴**：本机本来就有官方 QQ，直接走默认 `native` 模式（免 Auth Token，扫码即用）；干净裸机或无桌面 Linux 服务器，直接上 `--llbot-mode direct`（无头纯协议，领个免费 Auth Token 就跑）。
+- **QQ 模式别选拧巴**：本机本来就有官方 QQ，直接走默认 `native` 模式（扫码即用）；干净裸机或无桌面 Linux 服务器，直接上 `--llbot-mode direct`（无头纯协议）。两种模式都要先领免费 Auth Token：去 auth.luckylillia.com 微信注册申请 API，填上再跑。
 - **两条保命红线**：解压目录死守**纯英文、无空格**，直接消灭一半玄学故障；机器人一定用**独立小号**，主号只填进白名单和管理员。
 
 | 项 | 最低要求 |

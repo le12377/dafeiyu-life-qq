@@ -8,7 +8,7 @@ LLBot 负责把机器人小号 QQ 接入 OneBot v11 协议，并通过反向 Web
 
 | 模式 | 原理 | 是否需要 Auth Token | 适用场景 |
 |---|---|---|---|
-| **`native`（默认）** | 桥接官方腾讯 QQNT 客户端（自动检测或校验下载） | **不需要** | 已有 QQ 的 Windows / Linux 桌面环境 |
+| **`native`（默认）** | 桥接官方腾讯 QQNT 客户端（自动检测或校验下载） | **需要免费 Token**（[auth.luckylillia.com](https://auth.luckylillia.com)，微信注册申请 API） | 已有 QQ 的 Windows / Linux 桌面环境 |
 | **`direct`（无头纯协议）** | 免装官方 QQ 客户端，纯协议直连 | 需要免费 Token（[auth.luckylillia.com](https://auth.luckylillia.com)） | 干净裸机、非管理员终端、无桌面 Linux 服务器 |
 
 ## 文件位置（一键包生成结构）
@@ -20,7 +20,7 @@ LLBot 负责把机器人小号 QQ 接入 OneBot v11 协议，并通过反向 Web
 └── bin/llbot/data/
     ├── dafeiyu_llbot_connection.json      ← 反向 WS 与账号连接清单
     ├── webui_token.txt                    ← WebUI 登录密码（127.0.0.1:3080）
-    └── auth_token.txt                     ← 仅 direct 模式需要（从 auth.luckylillia.com 领取）
+    └── auth_token.txt                     ← 两种模式都要（从 auth.luckylillia.com 领取，微信注册申请 API）
 ```
 
 脱敏示例配置见 [`../../config/llbot/dafeiyu_llbot_connection.example.json`](../../config/llbot/dafeiyu_llbot_connection.example.json)。
@@ -67,7 +67,7 @@ AstrBot 侧对应的 `config/astrbot/platform.json`（或 `cmd_config.json` 的 
 ## 常见坑与防风控
 
 1. **路径带中文或空格**：`native` 模式拉起官方 QQ 时，路径含中文或空格会直接导致注入失败。运行目录死守纯英文无空格（例如 `D:\dafeiyu-runtime` 或 `~/dafeiyu-runtime`）。
-2. **`direct` 模式未填 Auth Token**：首次启动后打开自动弹出的 `http://127.0.0.1:3080`（密码见 `webui_token.txt`），填入从 `https://auth.luckylillia.com` 领取的免费 Token 再扫码；也可提前通过环境变量 `LLBOT_AUTH_TOKEN` 写入。
+2. **未填 Auth Token**：首次启动后打开自动弹出的 `http://127.0.0.1:3080`（密码见 `webui_token.txt`），填入从 `https://auth.luckylillia.com` 领取的免费 Token 再扫码；也可提前通过环境变量 `LLBOT_AUTH_TOKEN` 写入。
 3. **两边 Token 不一致**：改完配置后直接运行 `./start.sh connect`（或 `start.bat` 选重新对齐），不要手动两头改。
 4. **端口冲突**：默认占用 `6199`（AstrBot 反向 WS）与 `3080`（LLBot WebUI），启动前确认未被占用。
 5. **频繁掉线 / 风控（`KickedOffLine`）**：
