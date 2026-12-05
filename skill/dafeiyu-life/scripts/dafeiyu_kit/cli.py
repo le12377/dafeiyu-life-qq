@@ -9,7 +9,7 @@ import os
 import sys
 import webbrowser
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import __version__
 from .constants import (
@@ -588,6 +588,16 @@ def cmd_detect(args: argparse.Namespace) -> int:
     return 0
 
 
+def _report_preserved_bundled_plugins(summary: Dict[str, Any]) -> None:
+    preserved = summary.get("preserved_plugins", [])
+    if preserved:
+        info(
+            "Preserved existing bundled plugin directories: "
+            + ", ".join(preserved)
+            + ". Use --overwrite-bundled-plugins to replace; existing directories are backed up first."
+        )
+
+
 def cmd_setup(args: argparse.Namespace) -> int:
     rt = resolve_effective_runtime_dir(args.runtime_dir)
     env = detect_environment(rt, skip_network=bool(args.skip_network))
@@ -621,8 +631,12 @@ def cmd_setup(args: argparse.Namespace) -> int:
 
     if args.config_only:
         section("仅生成并自动对齐配置 (--config-only)")
-        wire_summary = wire_all(profile)
+        wire_summary = wire_all(
+            profile,
+            overwrite_plugins=bool(getattr(args, "overwrite_bundled_plugins", False)),
+        )
         ok(f"已生成/更新 {len(wire_summary['written_files'])} 个配置文件")
+        _report_preserved_bundled_plugins(wire_summary)
         return 0
 
     download_models = not bool(args.skip_models)
@@ -682,10 +696,14 @@ def cmd_setup(args: argparse.Namespace) -> int:
     save_last_runtime_dir(Path(profile.runtime_dir))
 
     section("自动连接与配置对齐")
-    wire_summary = wire_all(profile)
+    wire_summary = wire_all(
+        profile,
+        overwrite_plugins=bool(getattr(args, "overwrite_bundled_plugins", False)),
+    )
     ok(f"已自动写入/对齐 {len(wire_summary['written_files'])} 个配置文件")
     if wire_summary["bundled_plugins"]:
         ok(f"已同步内置插件: {', '.join(wire_summary['bundled_plugins'])}")
+    _report_preserved_bundled_plugins(wire_summary)
     info(wire_summary["persona_message"])
 
     section("下一步")
@@ -730,7 +748,10 @@ def cmd_connect(args: argparse.Namespace) -> int:
         return 2
     save_profile(profile)
     save_last_runtime_dir(Path(profile.runtime_dir))
-    summary = wire_all(profile)
+    summary = wire_all(
+        profile,
+        overwrite_plugins=bool(getattr(args, "overwrite_bundled_plugins", False)),
+    )
     if args.json:
         print(json.dumps(summary, ensure_ascii=False, indent=2))
     else:
@@ -738,6 +759,7 @@ def cmd_connect(args: argparse.Namespace) -> int:
         ok(f"已同步 {len(summary['written_files'])} 个文件")
         for f in summary["written_files"]:
             print(f"  - {f}")
+        _report_preserved_bundled_plugins(summary)
         info(summary["persona_message"])
     return 0
 
@@ -1073,6 +1095,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_set.add_argument("--beginner", action="store_true", help="新手 3 问极速模式（免 Python/Git/Ollama，默认轻量核心套件）")
     p_set.add_argument("--non-interactive", action="store_true", help="非交互模式（适合脚本与 AI Agent）")
     p_set.add_argument("--config-only", action="store_true", help="仅生成并对齐配置文件，不下载安装软件")
+    p_set.add_argument("--overwrite-bundled-plugins", action="store_true", help="Replace bundled plugins after backing up existing directories")
     p_set.add_argument("--download-models", action="store_true", help="自动下载本地模型（Breeze / ComfyUI / bge-m3）")
     p_set.add_argument("--skip-models", action="store_true", help="跳过大模型权重下载")
     p_set.add_argument("--skip-network", action="store_true", help="跳过环境检测时的公网探活")
@@ -1083,6 +1106,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_con = sub.add_parser("connect", help="幂等重新生成并自动对齐全部组件连接配置")
     p_con.add_argument("--runtime-dir", default=argparse.SUPPRESS, help="运行与安装根目录")
     p_con.add_argument("--json", action="store_true", help="输出 JSON")
+    p_con.add_argument("--overwrite-bundled-plugins", action="store_true", help="Replace bundled plugins after backing up existing directories")
     _add_toggle_flags(p_con)
     p_con.set_defaults(func=cmd_connect)
 

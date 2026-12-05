@@ -90,6 +90,9 @@ Common modular flags:
 - Component toggles: `--astrbot`, `--llbot` / `--napcat`, `--nvidia-api`, `--deepseek-api`, `--breeze`, `--comfyui`, `--embedding` / `--no-embedding`
 - Backend options: `--deploy-mode auto|native|docker`, `--llbot-mode native|direct`, `--embedding-backend llama-server|ollama`, `--embedding-quant q4_k_m|q8_0|fp16`, `--download-models` / `--skip-models`, `--mirror` / `--no-mirror`
 
+Bundled plugin directories are preserved by default. Add `--overwrite-bundled-plugins` to `setup` or `connect` only when you want the packaged copy restored; the old directory is backed up as `<plugin-name>.dafeiyu-backup` (with a numeric suffix on collisions).
+
+
 What `setup` automates end-to-end:
 - **Zero-Git resilient**: Clones AstrBot and optional plugins via `git`, or **automatically falls back to downloading official GitHub source `.zip` archives** when `git` is absent or `git clone` fails.
 - Installs AstrBot with an isolated Python 3.12 `.venv` via `uv`, copies all **5 bundled fix plugins** from `assets/custom-plugins/` (or repo `config/custom-plugins/`), installs `astrbot_plugin_livingmemory` (only when local embedding is enabled) and **pre-installs its `requirements.txt` (`networkx`) via `uv`**, and installs `astrbot_plugin_anima_master` + `moss_t2i_api.json` when `--comfyui` is enabled.

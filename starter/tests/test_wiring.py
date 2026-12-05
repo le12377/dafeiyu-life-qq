@@ -139,6 +139,45 @@ class TestWiring(unittest.TestCase):
             breeze_sh = (rt / "breeze" / "start-breeze.sh").read_text(encoding="utf-8")
             self.assertIn("LD_LIBRARY_PATH", breeze_sh)
 
+    def test_wire_all_preserves_existing_bundled_plugin_by_default(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="dafeiyu_plugin_keep_") as tmp:
+            profile = _sample_profile(Path(tmp))
+            plugin_name = BUNDLED_CUSTOM_PLUGINS[0]
+            plugin_dir = astrbot_data_dir(profile) / "plugins" / plugin_name
+            plugin_dir.mkdir(parents=True)
+            marker = plugin_dir / "user-customized.txt"
+            marker.write_text("keep this file", encoding="utf-8")
+
+            summary = wire_all(profile)
+
+            self.assertEqual(marker.read_text(encoding="utf-8"), "keep this file")
+            self.assertIn(plugin_name, summary["preserved_plugins"])
+            self.assertNotIn(plugin_name, summary["bundled_plugins"])
+
+    def test_wire_all_backs_up_existing_plugin_before_explicit_overwrite(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="dafeiyu_plugin_backup_") as tmp:
+            profile = _sample_profile(Path(tmp))
+            plugin_name = BUNDLED_CUSTOM_PLUGINS[0]
+            plugin_dir = astrbot_data_dir(profile) / "plugins" / plugin_name
+            plugin_dir.mkdir(parents=True)
+            marker = plugin_dir / "user-customized.txt"
+            marker.write_text("preserve in backup", encoding="utf-8")
+            prior_backup = plugin_dir.with_name(f"{plugin_name}.dafeiyu-backup")
+            prior_backup.mkdir()
+            (prior_backup / "older-backup.txt").write_text("keep", encoding="utf-8")
+
+            summary = wire_all(profile, overwrite_plugins=True)
+
+            backup = plugin_dir.with_name(f"{plugin_name}.dafeiyu-backup-1")
+            self.assertTrue((prior_backup / "older-backup.txt").is_file())
+            self.assertEqual(
+                (backup / marker.name).read_text(encoding="utf-8"),
+                "preserve in backup",
+            )
+            self.assertTrue((plugin_dir / "main.py").is_file())
+            self.assertIn(plugin_name, summary["bundled_plugins"])
+            self.assertNotIn(plugin_name, summary["preserved_plugins"])
+
     def test_fail_closed_whitelist_and_persona_placeholder_when_owner_empty(self) -> None:
         with tempfile.TemporaryDirectory(prefix="dafeiyu_fc_") as tmp:
             rt = Path(tmp)
