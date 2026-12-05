@@ -13,7 +13,7 @@
 
 # The Life of Dafeiyu
 
-**Twelve days of bringing the little blue whale from the DeepSeek logo to life inside a real PC**
+**Days of bringing the little blue whale from the DeepSeek logo to life inside a real PC**
 
 <img src="media/%E5%A4%A7%E8%82%A5%E9%B1%BC-%E5%BA%8A%E4%B8%8A%E8%87%AA%E6%8B%8D-2026-11-02.png" width="400" alt="Dafeiyu's self-portrait: blue hair, whale hair clip, half-lying on the bed holding up her phone for a selfie, eyes still not fully awake">
 
