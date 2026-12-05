@@ -1,6 +1,6 @@
 > **5 分钟上手：** ① AstrBot → ② LLBot（QQ 协议端）→ ③ 加模型 key（DeepSeek，或 NVIDIA 免费 API）→ ④ 抄 `config/`，把每个 `<...>` 占位符换成自己的。完整步骤：[docs/setup.md](docs/setup.md) · 英文版：[README-EN.md](README-EN.md) · 现成 skill 包：[skill/dafeiyu-life](skill/dafeiyu-life)
 
-> **一键启动包（v1.4，推荐新手）：** 下载 [Windows 版](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-one-click-starter-windows.zip)或 [Linux 版](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-one-click-starter-linux.tar.gz)，解压后双击 `start.bat`（Windows）或运行 `./start.sh`（Linux），按向导一步步选就行——自动装 AstrBot + LLBot（默认 native 模式，自动下载官方 QQ）+ 免费 NVIDIA API。发布页：[v1.4](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)
+> **一键启动包（v1.4，推荐新手）：** 下载 [Windows 版](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-win.zip)或 [Linux 版](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-linux.tar.gz)，解压后双击 `start.bat`（Windows）或运行 `./start.sh`（Linux），按向导一步步选就行——自动装 AstrBot + LLBot（默认 native 模式，自动下载官方 QQ）+ 免费 NVIDIA API。发布页：[v1.4](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)
 
 > 注：NapCat 官方仓库已找不到可下载的安装包（Release 已清空），新用户请用上面的一键启动包（LLBot）；本机已有 NapCat 的仍可复用。
 

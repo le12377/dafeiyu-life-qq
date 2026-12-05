@@ -2,7 +2,7 @@
 >
 > **Quick start (5 minutes):** ① AstrBot → ② LLBot (QQ adapter) → ③ add a model key (DeepSeek, or NVIDIA's free API) → ④ copy `config/` and replace every `<...>` placeholder. Full steps: [docs/setup-EN.md](docs/setup-EN.md) · Ready-made skill package: [skill/dafeiyu-life](skill/dafeiyu-life)
 >
-> **One-click starter (v1.4, recommended for new users):** Download [Windows](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-one-click-starter-windows.zip) or [Linux](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-one-click-starter-linux.tar.gz), unzip, double-click `start.bat` (Windows) or run `./start.sh` (Linux), and follow the wizard — it installs and wires AstrBot + LLBot (native mode by default, official QQ auto-download) + the free NVIDIA API. Release page: [v1.4](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)
+> **One-click starter (v1.4, recommended for new users):** Download [Windows](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-win.zip) or [Linux](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-linux.tar.gz), unzip, double-click `start.bat` (Windows) or run `./start.sh` (Linux), and follow the wizard — it installs and wires AstrBot + LLBot (native mode by default, official QQ auto-download) + the free NVIDIA API. Release page: [v1.4](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)
 >
 > Note: the NapCat repo no longer has any downloadable releases, so new users should use the one-click starter above (LLBot); existing local NapCat installs can still be reused.
 
