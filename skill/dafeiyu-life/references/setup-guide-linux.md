@@ -1,6 +1,6 @@
 # Linux 部署指南（Docker Compose）
 
-> 说明：原作者的 12 天实测数据是在 Windows 上跑出来的；本指南将完全相同的 **AstrBot + NapCat + DeepSeek + LivingMemory + 3431 字人设 + 3 个随包修复插件** 架构，适配到官方推荐的 Linux Docker Compose 部署方式（`soulter/astrbot:latest` + `mlikiowa/napcat-docker:latest`）。
+> 说明：原作者的实测数据是在 Windows 上跑出来的；本指南将完全相同的 **AstrBot + NapCat + DeepSeek + LivingMemory + 3431 字人设 + 3 个随包修复插件** 架构，适配到官方推荐的 Linux Docker Compose 部署方式（`soulter/astrbot:latest` + `mlikiowa/napcat-docker:latest`）。
 
 ## 前提条件
 

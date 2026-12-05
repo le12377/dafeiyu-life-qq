@@ -392,7 +392,7 @@ account:大肥鱼:<GUEST-A>             ← 访客 A（另一标识）
 
 `astrbot_plugin_self_learning` 不是 LivingMemory 的一部分，它有自己的库 `messages.db`：
 
-| 表 | 十二天数量 |
+| 表 | 数量 |
 |---|---|
 | `raw_messages` | **1005** |
 | `filtered_messages` | **920**（过滤掉 85 条低质的） |
