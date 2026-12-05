@@ -148,7 +148,7 @@ Load these files from `references/` only when manual setup, architecture details
 |---|---|
 | [references/setup-guide.md](references/setup-guide.md) | Manual Windows setup, QQ/NapCat anti-kick settings, VC++ `14.40+` `0xC0000005` fix |
 | [references/setup-guide-linux.md](references/setup-guide-linux.md) | Linux Docker Compose, bare-metal fallback, `libgomp1` & `.so` symlink troubleshooting |
-| [references/architecture.md](references/architecture.md) | Ports, versions, disk footprint, and 12-day measured production stats |
+| [references/architecture.md](references/architecture.md) | Ports, versions, disk footprint, and measured production stats |
 | [references/memory-system.md](references/memory-system.md) | LivingMemory dual-route recall, FAISS indexes, atom filtering, and `global` scope note |
 | [references/voice-tts.md](references/voice-tts.md) | Breeze-TTS-2 voice cloning, WAV header fix, and `local_media_uri` (>3 MB audio fix) |
 | [references/image-generation.md](references/image-generation.md) | ComfyUI + MOSS-Image models, `anima_master` presets, and [references/workflows/moss_t2i_api.json](references/workflows/moss_t2i_api.json) |

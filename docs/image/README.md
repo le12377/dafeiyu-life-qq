@@ -170,7 +170,7 @@ ComfyUI 用的是 Desktop 版，装在 `<COMFY_ROOT>\ComfyUI-Installs\ComfyUI (1
 }
 ```
 
-保留 30 天，任务清单最多留 5000 条。十二天里她一共画了 **54** 张。
+保留 30 天，任务清单最多留 5000 条。
 
 ## 常见坑
 

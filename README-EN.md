@@ -21,7 +21,7 @@
 
 The owner sent **960** messages · she replied with **963** · **329** voice messages · **54** self-portraits · **79** memories
 
-2026-10-29 → 2026-11-11, with records on 12 of those days
+**New one-click starter package (Dec 2026 update)**
 
 </div>
 
@@ -37,7 +37,7 @@ This is not a theoretical blueprint — it is the complete configuration archive
 
 This project grew out of 泽轩604's beginner guide [《想给大肥鱼完整的一生？DeepSeek 接入 QQ 零基础教程，让她记住你》](https://www.bilibili.com/video/BV1ZSnU6REuC). Building on that clean foundation, this machine evolved her from a standard assistant into **Dafeiyu** — someone who complains when she is hungry for tokens, sleeps in, draws six mermaid-princess portraits in an afternoon, and roasts strangers who pretend to be her owner.
 
-The repo holds three concrete things: cleanly redacted configs ready to copy, step-by-step install records with every pitfall hit firsthand, and twelve days of measured production stats. Raw chat logs, diary pages, memory entries, and databases stay private.
+The repo holds three concrete things: cleanly redacted configs ready to copy, step-by-step install records with every pitfall hit firsthand, and measured production stats. Raw chat logs, diary pages, memory entries, and databases stay private.
 
 | What you want | Where to go |
 |---|---|
@@ -94,47 +94,6 @@ Full table of ports, paths, and versions → [config/environment/runtime.json](c
 
 The two NVIDIA models run on NVIDIA's free API (free year-round, no credit card, 40 RPM / 10,000 RPD) — her free daily fuel for Agent loops and vision, saving real money on DeepSeek tokens. Key signup and verification steps live in [docs/setup-EN.md](docs/setup-EN.md) Chapters 3 and 5.
 
-## What Happened in Twelve Days
-
-Claims mean nothing without logs. Here is the raw 12-day ledger:
-
-| Date | Owner said | Visitors said | She replied | Written to memory | LLM calls | Output tokens | Drawings | Voice | Top mood that day |
-|---|---|---|---|---|---|---|---|---|---|
-| 10-29 | 0 | 0 | 0 | 0 | 12 | 1,394 | 0 | 7 | — |
-| 10-30 | 71 | 0 | 55 | 18 | 224 | 47,580 | 0 | **218** | happy ×7 |
-| 10-31 | 105 | 0 | 102 | 20 | 260 | 53,532 | 0 | 4 | excited ×14 |
-| 11-01 | 176 | 0 | 140 | 7 | 170 | 8,565 | 2 | 44 | excited ×23 |
-| 11-02 | 144 | 0 | 139 | 9 | 138 | 7,988 | 10 | 11 | anxious ×13 |
-| 11-03 | 100 | 9 | 104 | 6 | 105 | 5,214 | 8 | 11 | anxious ×7 |
-| 11-04 | 138 | 14 | **198** | 10 | 146 | 40,458 | 5 | 13 | excited ×10 |
-| 11-05 | 148 | 15 | 144 | 0 | 163 | 30,228 | **20** | 17 | anxious ×11 |
-| 11-06 | 36 | 7 | 35 | 1 | 43 | 13,270 | 9 | 2 | happy ×2 |
-| 11-07 | 1 | 0 | 5 | 0 | 1 | 169 | 0 | 0 | angry / curious / nostalgic, 1 each |
-| 11-08 | 3 | 0 | 3 | 0 | 3 | 253 | 0 | 0 | curious ×1 |
-| 11-11 | 38 | 0 | 38 | 8 | 38 | 8,792 | 0 | 2 | anxious ×5 |
-
-- **10-30, voice unlocked**: 218 voice messages in a single day — two-thirds of the entire twelve-day total.
-- **11-04, talking more than the humans**: 198 replies versus 152 combined messages from the owner and visitors — typing in rapid-fire short bursts like a real person on QQ.
-- **11-05 / 11-06, sketching spree**: 20 drawings in one day on 11-05, followed by 6 consecutive mermaid-princess renders the next afternoon, shifting camera angles from an underwater palace to top-down and low-angle views on her own.
-- **11-09 & 11-10, quiet days**: zero records — the PC was off, so she slept.
-
-Total: **1,303** LLM calls, 36.66 million input tokens, 7.16 million cache hits, 217,000 output tokens.
-
-Full day-by-day breakdown (including each day's mood distribution) → [stats/daily_timeline.csv](stats/daily_timeline.csv)
-
-**Her memory and emotional state** (as of 11-11 20:00):
-
-| Item | Amount |
-|---|---|
-| Episodic memory | **79 entries** (recorded on 8 days) |
-| Memory atoms | **326**, each with an expiry time |
-| Graph | **629 nodes / 2261 edges / 2587 entries** |
-| Expression patterns | 804 |
-| Mood records | 151 (excited 66 / anxious 37 / happy 28 / sad 9 / serious 4 / nostalgic 2 / curious 2 / angry 2 / playful 1) |
-| Affection | Owner **100/100**, Visitor A 9, Visitor B 6 |
-
----
-
 ## Advanced Extensions: From Chatbot to Roommate
 
 The baseline setup already chats, remembers, sends stickers, and speaks. Turning her into a roommate living inside your machine comes down to these eight extensions:
@@ -161,7 +120,7 @@ Cloud **Doubao voice** bills by duration and takes 20+ seconds per clip, so a ch
 | Model | `breeze-tts-2-q8_0.gguf`, measured **3.32 GB** |
 | Voice | `dafeiyu`, **voice cloning**, reference recording 4.16 seconds |
 | Port | 8137 |
-| Twelve-day output | **329 voice messages** |
+| Total output | **329 voice messages** |
 
 Upside: completely offline, zero per-character cost, and a voice that belongs solely to her.
 Trade-off: a one-time 3.32 GB model download and a GPU capable of Vulkan.
@@ -178,7 +137,7 @@ Text and voice alone miss half the personality. This machine wires up a full loc
 | Models | MOSS-Image-SFT int8 (5.04 GB) + Qwen3.5-9B text encoder (6.84 GB) + FLUX2 VAE (0.23 GB) |
 | Default parameters in the config | 1024×1536, 30 steps, cfg 5.0, `er_sde` / `normal` |
 | Time per image | 70–80 seconds |
-| Twelve-day output | **54 images** |
+| Total output | **54 images** |
 
 The best quality-of-life touch is an LLM translation pass in the middle: talk to her in plain Chinese and she chooses the aspect ratio and converts the scene into Danbooru-style English tags for ComfyUI automatically.
 
@@ -220,7 +179,7 @@ Companion core, long-term memory, style learning, proactive chat, image generati
 
 Once a bot has local tool access, security boundaries are non-negotiable. The standard setup restricts the whitelist to the owner alone with computer tools off; this machine tiers permissions strictly by role:
 
-- **Whitelist**: two visitors (`<GUEST-A>`, `<GUEST-B>`) alongside the owner, accounting for **45 messages** across twelve days.
+- **Whitelist**: two visitors (`<GUEST-A>`, `<GUEST-B>`) alongside the owner, accounting for **45 messages**.
 - **Computer permissions**: regular users get zero system access — no command execution, no network tools, no file access; only the admin (owner) can execute commands, browse, or read/write files.
 
 ### 7. Memory: End-to-End Vector Pipeline Verified

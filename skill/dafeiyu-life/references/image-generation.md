@@ -97,7 +97,7 @@ MOSS-Image 架构（ComfyUI 内置支持，不是第三方自定义节点），�
 
 ## 输出与清理
 
-出图落在 `<ASTRBOT_ROOT>/core/workspace/outputs/images/`，文件名格式 `YYYYMMDD-HHMMSS-微秒-随机_comfyui_1.png`。保留 30 天，任务清单最多留 5000 条。十二天里她一共画了 **54** 张。
+出图落在 `<ASTRBOT_ROOT>/core/workspace/outputs/images/`，文件名格式 `YYYYMMDD-HHMMSS-微秒-随机_comfyui_1.png`。保留 30 天，任务清单最多留 5000 条。
 
 ## 用 Agensi 平台工具代替本机 ComfyUI（AstrBot 云端路径）
 
