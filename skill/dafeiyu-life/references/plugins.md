@@ -1,6 +1,6 @@
 # 插件清单
 
-> 来源：仓库 `config/plugins/PLUGIN_LIST.json`，共 20 个插件。第三方插件保留各自的作者与许可；`le12377` 自写的 3 个修复插件（`tts_wav_fix`、`local_media_uri`、`meme_marker_fix`）已随包附带在 `custom-plugins/`，`zexuan604` 的 2 个插件在源仓库 `config/custom-plugins/`。
+> 来源：仓库 `config/plugins/PLUGIN_LIST.json`，共 20 个插件。第三方插件保留各自的作者与许可；`le12377` 自写的 3 个修复插件（`tts_wav_fix`、`local_media_uri`、`meme_marker_fix`）与 `zexuan604` 的 2 个配套插件（`dafeiyu_clean`、`dafeiyu_signature`）共 **5 个内置插件**均已随包附带在 `assets/custom-plugins/`（仓库主路径 `config/custom-plugins/`）。
 
 | 插件 | 版本 | 作者 | 作用 |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | astrbot_plugin_image_companion | 0.4.5 | menglimi | 陪伴插件的生图、改图、参考图库与多后端扩展 |
 | astrbot_plugin_irmia_vision | 1.1.8 | 伊尔弥亚 | 为 Agent 提供主动读图能力（而非被动式框架注入），读图结果落库存储，避免重复调用 VL 模型并保护上下文 |
 | astrbot_plugin_listen_music | 0.1.3 | 57Darling02 | Bilibili 单源搜索、语音听歌与文件下载 |
-| astrbot_plugin_livingmemory | 2.8.2 | lxfight | 长期记忆：完整记忆生命周期（v2.0 重构版）。配置见 `config-templates/livingmemory.json`，机制见 `memory-system.md` |
+| astrbot_plugin_livingmemory | 2.8.2 | lxfight | 长期记忆：完整记忆生命周期（v2.0 重构版）。配置见 `assets/config-templates/livingmemory.json`，机制见 `memory-system.md` |
 | astrbot_plugin_llm_balance | v1.4.3 | XTsat | 查询各大模型平台余额，支持批量查询多个令牌 |
 | astrbot_plugin_local_media_uri | v0.1.0 | le12377（自写，已随包附带） | 大语音（>3MB）改走本地 `file://` URI 发送，避免先转 WAV 再 base64 撑爆 NapCat 反向 WS 的 50MB 上限 |
 | astrbot_plugin_matsuko_cover | v2.13.0 | Matsuko | AI 翻唱插件（RVC、SVC-Fusion、SoulX-SVC 参考音色、QQ 音乐、本地音频） |
@@ -28,7 +28,7 @@
 ## 最关键的四个
 
 1. **livingmemory**（记忆）—— 没有它就没有长期记忆。配置与机制见 `memory-system.md`。
-2. **anima_master**（生图）—— 没有它就没有本地 ComfyUI 出图。配置见 `config-templates/anima_master.json`，链路见 `image-generation.md`。
+2. **anima_master**（生图）—— 没有它就没有本地 ComfyUI 出图。配置见 `assets/config-templates/anima_master.json`，链路见 `image-generation.md`。
 3. **tts_wav_fix + local_media_uri**（语音能正常发）—— 没有它俩，语音在 QQ 里时长乱跳、放一半停、大语音直接断连。机制见 `voice-tts.md`。
 4. **dafeiyu_clean**（别露馅）—— 模型偶尔漏内部标签，没有它，QQ 里会看到 `system_reminder` 之类的东西。
 

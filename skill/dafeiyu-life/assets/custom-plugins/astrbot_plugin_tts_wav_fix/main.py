@@ -96,7 +96,7 @@ def install_patch() -> bool:
     async def get_audio(self, text: str) -> str:
         base = str(self.client.base_url).rstrip("/")
         host = (urlparse(base).hostname or "").lower()
-        if host not in ("127.0.0.1", "localhost", "::1"):
+        if host not in ("127.0.0.1", "localhost", "::1", "host.docker.internal", "172.30.240.1"):
             return await _orig_get_audio(self, text)
         url = base + "/audio/speech"
         temp_dir = get_astrbot_temp_path()

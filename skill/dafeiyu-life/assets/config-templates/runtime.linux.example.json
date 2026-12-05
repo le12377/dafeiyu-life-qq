@@ -1,6 +1,6 @@
 {
   "os": "Linux (x64, Docker Compose)",
-  "deployment": "docker compose -f config-templates/docker-compose.linux.yml up -d",
+  "deployment": "docker compose -f assets/config-templates/docker-compose.linux.yml up -d",
   "astrbot_image": "soulter/astrbot:latest",
   "napcat_image": "mlikiowa/napcat-docker:latest",
   "ws_reverse_listen_inside_astrbot": "0.0.0.0:6199",

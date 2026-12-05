@@ -1,6 +1,6 @@
 # 本地语音合成
 
-> **新用户 / 想快速上线推荐先看 `SKILL.md` 第 8 步 Option A**：把 `config-templates/mcp_server.agensi.example.json` 接进 AstrBot 即可调用 ElevenLabs / MiniMax 云端语音，或直接填任意 OpenAI 兼容 `/v1/audio/speech` 云端地址。下方记录的是需要完全离线、零按字计费时的**本机 Breeze-TTS-2 方案**（首次需下载 3.32 GB 模型）。
+> **新用户 / 想快速上线推荐先看 `SKILL.md` 第 3/5 步 Option A**：把 `assets/config-templates/mcp_server.agensi.example.json` 接进 AstrBot 即可调用 ElevenLabs / MiniMax 云端语音，或直接填任意 OpenAI 兼容 `/v1/audio/speech` 云端地址。下方记录的是需要完全离线、零按字计费时的**本机 Breeze-TTS-2 方案**（首次需下载 3.32 GB 模型）。
 
 ## 组件
 
@@ -74,23 +74,23 @@ curl http://127.0.0.1:8137/v1/voices
 
 ## 用 Agensi 平台 TTS 代替本机 Breeze（AstrBot 云端路径）
 
-如果不想在本机跑 3.32 GB 的 Breeze-TTS-2，可以直接把 Agensi MCP 接进 AstrBot（`config-templates/mcp_server.agensi.example.json`），让机器人调用 ElevenLabs、MiniMax 等托管语音工具，按次从用户 Agensi 余额扣费（失败不收费），无需自备 API Key。若同时需要 AstrBot 内置的 `openai_tts_api` 自动语音槽位，可按文末「换成云方案」填入任意 OpenAI 兼容的 `/v1/audio/speech` 服务。
+如果不想在本机跑 3.32 GB 的 Breeze-TTS-2，可以直接把 Agensi MCP 接进 AstrBot（`assets/config-templates/mcp_server.agensi.example.json`），让机器人调用 ElevenLabs、MiniMax 等托管语音工具，按次从用户 Agensi 余额扣费（失败不收费），无需自备 API Key。若同时需要 AstrBot 内置的 `openai_tts_api` 自动语音槽位，可按文末「换成云方案」填入任意 OpenAI 兼容的 `/v1/audio/speech` 服务。
 
 有 GPU、想零边际成本就用本机 Breeze；图省事快速上线就用云端 TTS，其余 QQ / 记忆 / 人设配置完全通用。
 
 ## 两个必须修的病
 
-Breeze 这类流式 TTS 有两个通病，本机用随包附带的自写插件（`custom-plugins/`）补掉了。
+Breeze 这类流式 TTS 有两个通病，本机用随包附带的自写插件（`assets/custom-plugins/`）补掉了。
 
 ### 1. WAV 头长度字段是 0xFFFFFFFF
 
 流式生成时不知道总长度，就把头里的长度写成 `0xFFFFFFFF`。结果是：QQ 里播放时长显示乱跳、放到一半就停、拖动进度条直接崩。
 
-**修法**：`custom-plugins/astrbot_plugin_tts_wav_fix` 在生成完成后重写 WAV 头，把真实的 `RIFF` chunk size 和 `data` chunk size 填回去。
+**修法**：`assets/custom-plugins/astrbot_plugin_tts_wav_fix` 在生成完成后重写 WAV 头，把真实的 `RIFF` chunk size 和 `data` chunk size 填回去。
 
 ### 2. 句尾提前 EOS，最后一个字被吞
 
-生成到最后一个字时模型可能提前判定结束，导致"你好呀"变成"你好"。
+生成到最后一个字时模型会提前判定结束，导致"你好呀"变成"你好"。
 
 **修法**：同一个插件检测句尾是否完整，不完整就**换 seed 重生成**，而不是简单重试原参数。
 
@@ -98,7 +98,7 @@ Breeze 这类流式 TTS 有两个通病，本机用随包附带的自写插件�
 
 AstrBot 的 `aiocqhttp` 适配器会把 `Record` 语音统一转成未压缩 WAV 再做 base64 编码（`Record.convert_to_base64(target_format="wav")`）。因此 3MB 以上的压缩音频（例如一首 4 分半的歌）会先膨胀成约 48MB WAV、再编码为约 64MB base64，超过 NapCat 反向 WS 硬编码的 50MB `maxPayload` 上限，导致直接断线。
 
-**修法**：`custom-plugins/astrbot_plugin_local_media_uri` 在源文件大于 3MB 时改走本地 `file://` URI 发送，不再走 base64，WS 帧大小从 60MB+ 降到几 KB。
+**修法**：`assets/custom-plugins/astrbot_plugin_local_media_uri` 在源文件大于 3MB 时改走本地 `file://` URI 发送，不再走 base64，WS 帧大小从 60MB+ 降到几 KB。
 
 ## 频率控制
 

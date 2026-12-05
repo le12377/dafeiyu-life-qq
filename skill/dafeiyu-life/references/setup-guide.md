@@ -30,9 +30,11 @@
 6. 部署成功会弹出一组后台默认账号密码 → 抄到记事本。**只出现一次**：`dashboard.password` 存的是 PBKDF2-HMAC-SHA256 哈希，丢了用环境变量重设：`$env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD=<redacted>`。
 7. 本机版本：**AstrBot 4.29.4**。别下 `dashboard.zip`（那是 Docker / Linux 用的源码包）。
 
-## 第 2 章 · 装 NapCat
+## 第 2 章 · 装 QQ 协议端（新装推荐 LLBot，已有 NapCat 可继续复用）
 
-1. 搜 `napcat` 进发布页，找带 **OneKey** 的 **Windows 一键包**，资产名 `NapCat.Shell.Windows.OneKey.zip`。
+> **重要更新（2026-11）**：`NapNeko/NapCatQQ` 官方 GitHub Releases 已归档。**新用户推荐直接使用一键启动包内置的 LLBot（`LuckyLilliaDev/LuckyLilliaBot`）**（`.\start.ps1 setup --qq-backend llbot`，支持 `--llbot-mode native` 桥接官方 QQNT 或 `--llbot-mode direct` 无头直连）。若你本机已有 NapCat 或自备 `NapCat.Shell.Windows.OneKey.zip`，按以下步骤复用即可：
+
+1. 搜 `napcat` 进发布页（或使用自备包），找带 **OneKey** 的 **Windows 一键包**，资产名 `NapCat.Shell.Windows.OneKey.zip`。
 2. 解压到文件夹，**路径不能带中文或空格**，否则注入 hook 容易失败。
 3. 双击 `NapCatInstaller.exe`，安装器自动去腾讯官网下 QQ，再配好 NapCat 环境。
 4. 它装的是给小号专用的 QQ，不影响平时电脑挂的大号。
@@ -55,8 +57,11 @@
 ## 第 5 章 · 导人格、装记忆
 
 1. 把 `persona.md` 全文贴进 AstrBot 人格（system prompt），`<OWNER_QQ>` 换成主人真实 QQ 号。
-2. 装 `astrbot_plugin_livingmemory` 2.8.2，套用 `config-templates/livingmemory.json`。
-3. 装 Ollama，`ollama pull bge-m3`（1.2 GB），确认 `http://127.0.0.1:11434/v1/embeddings` 能通。
+2. 装 `astrbot_plugin_livingmemory` 2.8.2，套用 `assets/config-templates/livingmemory.json`。
+3. 配置 1024 维 `bge-m3` 向量接口（**无需强依赖 Ollama**）：
+   - **推荐（免装 Ollama 绿色版）**：用一键包默认方案自动下载 `llama-server`（`ggml-org/llama.cpp`）+ `bge-m3-Q4_K_M.gguf`（约 418 MB，国内优先 ModelScope CDN 并校验 SHA-256），监听 `http://127.0.0.1:11434/v1/embeddings`（内存约 500 MB；注意 Windows 需 `msvcp140.dll >= 14.40`，旧版 VC++ 运行库会导致 `0xC0000005` 闪退，一键包 `setup` 会自动更新）。
+   - **已有 Ollama**：运行 `ollama pull bge-m3`（1.2 GB），同样监听 `http://127.0.0.1:11434/v1/embeddings`。
+   - **纯云端方案**：也可在 AstrBot 直接配置硅基流动 `BAAI/bge-m3`、百炼/火山/OpenAI 等 HTTP Embedding 供应商，实现零本机内存占用。
 
 ## 第 6 章 · 装语音与生图
 
@@ -91,6 +96,7 @@
 2. **只下了 Breeze 程序，没下模型** → 启动找不到模型。模型在 HuggingFace，不在 GitHub Releases。
 3. **端口冲突** → 装前检查：`Get-NetTCPConnection -LocalPort 6185,6199,8137,8188,11434 -State Listen`。
 4. **ComfyUI 模型名对不上** → 配置里的文件名必须和 `models/` 下完全一致，差一个字符就加载失败。
-5. **语音发一半断开** → 3MB 以上的压缩音频（如歌曲）会被 AstrBot 先转成未压缩 WAV 再做 base64 编码，膨胀到 60MB+ 触发 NapCat 反向 WS 的 50MB 上限。用随包附带的 `custom-plugins/astrbot_plugin_local_media_uri` 改走本地路径（见 `voice-tts.md`）。
+5. **语音发一半断开** → 3MB 以上的压缩音频（如歌曲）会被 AstrBot 先转成未压缩 WAV 再做 base64 编码，膨胀到 60MB+ 触发 NapCat 反向 WS 的 50MB 上限。用随包附带的 `assets/custom-plugins/astrbot_plugin_local_media_uri` 改走本地路径（见 `voice-tts.md`）。
 6. **记忆两天没写** → 不一定是坏了。`summary_trigger_rounds: 20`，要聊满 20 轮才总结一次；聊得散就攒不够。
 7. **NapCat 频繁 `[KickedOffLine]`（登录已失效）** → 三个常见原因：① `astrbot_plugin_qzone` 默认 `cookie_ttl: 600`（10 分钟）频繁拉取 `user.qzone.qq.com` Cookie 触发风控，不用时建议禁用，或把 `cookie_ttl` 调到 `21600`（6 小时）并将 `trigger.read_prob` 设为 `0`；② 若开了代理软件（如 Clash），务必把 `127.0.0.1`、`QQ.exe` 和 `qq.com` 设为直连（`DIRECT`），避免小号走跳变节点 IP；③ NapCat OneBot 反向 WS 建议设 `heartInterval: 30000`、`reconnectInterval: 5000`，同时把 Windows 电源休眠设为「从不」。
+8. **干净 Win11 跑 `llama-server.exe` 或 `breeze-server.exe` 闪退（退出码 `0xC0000005`）** → 系统自带 `System32\msvcp140.dll` 版本低于 `14.40`（如 `14.36`）会触发 MSVC 17.10+ `std::mutex` ABI 崩溃。安装微软最新 VC++ 2015–2022 运行库（`https://aka.ms/vs/17/release/vc_redist.x64.exe`）或直接运行一键包 `setup` 自动补齐即可。

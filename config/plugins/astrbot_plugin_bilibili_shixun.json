@@ -8,6 +8,6 @@
   "bili_check_interval_minutes": 30,
   "allow_private_users": true,
   "max_users": 8,
-  "dashboard_bindings": "2260471619",
+  "dashboard_bindings": "<OWNER_QQ>",
   "account_hosting_admin_only": false
 }

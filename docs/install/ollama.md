@@ -1,4 +1,6 @@
-# 本地模型（Ollama）
+# 本地模型（绿色版 llama-server / Ollama）
+
+> **新版一键启动包已内置免安装方案**：`dafeiyu-life-qq-win.zip` 和 `dafeiyu-life-qq-linux.tar.gz` 默认内置绿色版 `llama-server` + `bge-m3` GGUF（`Q4_K_M`，约 418 MB，SHA-256 校验，国内优先 ModelScope CDN），直接监听 `127.0.0.1:11434`，不用单独装 Ollama。已经装了 Ollama 或习惯自己管模型的，照下面步骤走就行，两种方式接口完全兼容。
 
 她的记忆层面要一个**嵌入模型**（embedding），作用是把一句话变成一串数字坐标，让意思相近的句子在向量空间里离得近，检索时才能顺藤摸瓜找到对应的记忆。
 
@@ -80,7 +82,7 @@ ollama pull bge-m3
 ollama list
 ```
 
-应该看到 `bge-m3:latest  1.2GB`。
+终端会输出 `bge-m3:latest  1.2GB`。
 
 ### 2.2 替代模型（一般不需要）
 
@@ -106,7 +108,7 @@ curl http://127.0.0.1:11434/v1/embeddings `
   -d '{"model":"bge-m3","input":"今天天气真好"}'
 ```
 
-返回里会有一个 `embedding` 数组，长度应该是 **1024**。长度对了就说明维度没错。
+返回里有一个 `embedding` 数组，长度固定为 **1024**。长度对上就说明维度没错。
 
 Ollama 0.40+ 原生提供 OpenAI 兼容的 `/v1/embeddings`，所以 AstrBot 里可以直接把它当 OpenAI 类型接。
 
@@ -248,7 +250,7 @@ Get-NetTCPConnection -LocalPort 11434 -State Listen
 & "$env:LOCALAPPDATA\Programs\Ollama\ollama app.exe"
 ```
 
-**服务没起会怎样**：读已有的 79 条向量不受影响（读的是磁盘索引），但新记忆进来时第 5 步算不了，只能落到 BM25 关键词召回。所以它应该跟 AstrBot 一起保持常驻。
+**服务没起会怎样**：读已有的 79 条向量不受影响（读的是磁盘索引），但新记忆进来时第 5 步算不了，只能落到 BM25 关键词召回。因此必须跟 AstrBot 一起保持常驻。
 
 ### 5.2 模型要拉到本地
 

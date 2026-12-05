@@ -49,7 +49,7 @@ Full steps in [install/astrbot.md](install/astrbot.md).
 
 ## Chapter 2 · Installing the QQ Login Tool (NapCat)
 
-> ⚠️ **Note (2026-12-05): the NapCat releases page no longer has any downloadable installers (the release list is empty), so the video flow below can't be followed anymore. New users should use the one-click starter (LLBot, see the [README top](../README-EN.md) / [v1.4 release](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)); the rest of this chapter is kept as a record of the original video flow and this machine's actual setup (this machine still runs NapCat.52230.Shell).**
+> ⚠️ **Note (2026-12-05): the NapCat releases page no longer has any downloadable installers (the release list is empty), so the video flow below can't be followed anymore. New users should use the one-click starter (LLBot, see the [README top](../README-EN.md) / [v1.4 release](https://github.com/le12377/dafeiyu-life-qq/releases)); the rest of this chapter is kept as a record of the original video flow and this machine's actual setup (this machine still runs NapCat.52230.Shell).**
 
 **Original video flow**
 
@@ -74,7 +74,7 @@ The video specifically notes: **it installs a QQ meant for the alt account, and 
 
 The video doesn't say this, but watch out: the extraction path **must not contain Chinese characters or spaces**, or the hook-injection step is likely to fail.
 
-Full steps in [install/napcat.md](install/napcat.md).
+Full steps in [install/llbot.md](install/llbot.md).
 
 ---
 
@@ -291,12 +291,12 @@ The video's own words: without locking down, "as soon as someone adds the alt ac
   "platform_settings": {
     "enable_id_white_list": true,
     "id_whitelist": [
-      "大肥鱼:FriendMessage:2260471619",
+      "大肥鱼:FriendMessage:<OWNER_QQ>",
       "大肥鱼:FriendMessage:<GUEST-A>",
       "大肥鱼:FriendMessage:<GUEST-B>"
     ]
   },
-  "admins_id": ["2260471619"]
+  "admins_id": ["<OWNER_QQ>"]
 }
 ```
 

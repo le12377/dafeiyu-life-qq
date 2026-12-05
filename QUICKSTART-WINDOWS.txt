@@ -1,0 +1,37 @@
+==============================================================
+  大肥鱼一键启动包 — Windows 新手极速指南（零前置软件）
+==============================================================
+
+★ 真正零前置软件：无需提前安装 Python、Git 或 Ollama！
+
+0. 开始前准备这 3 样（约 3 分钟，全程免费）
+   - 你的主 QQ 号 + 一个机器人小号 QQ（小号扫码用）
+   - 免费 NVIDIA API Key：https://build.nvidia.com/settings/api-keys（免绑卡，有效期选 Never）
+   - 免费 LLBot Auth Token：https://auth.luckylillia.com（可先跳过，启动后在浏览器里填）
+
+1. 解压要求
+   - 请解压到【纯英文且无空格】的路径（例如 D:\dafeiyu-life-qq-win），
+     不要放到桌面或含中文的路径下。
+
+2. 新手双击 3 步上线（推荐）
+   - 第 1 步：直接双击 start.bat
+   - 第 2 步：在菜单输入 1 选择【新手极速一键部署】，只回答 3 个问题（不想现在填可直接回车跳过）
+   - 第 3 步：安装完成后按回车确认启动，会自动弹出浏览器打开：
+       * LLBot 扫码登录页 (http://127.0.0.1:3080) — 用小号 QQ 扫码即可连上
+       * AstrBot 管理后台 (http://127.0.0.1:6185) — 账号 astrbot
+
+3. 命令行 / AI Agent 高级用法（PowerShell）
+   - .\start.ps1 detect                                 # 自动检测环境/显卡/VC++/端口/镜像
+   - .\start.ps1 setup --beginner                       # 新手 3 问极速部署
+   - .\start.ps1 setup --non-interactive --beginner --llbot-mode direct `
+       --owner-qq <你的主QQ> --bot-qq <机器人小号QQ>
+   - .\start.ps1 start                                  # 启动全部服务（加 --no-browser 不弹浏览器）
+   - .\start.ps1 doctor                                 # 全链路连通性体检
+   - .\start.ps1 stop                                   # 停止全部服务
+
+4. 内置自动兜底
+   - 无 Python：自动引导安装 uv 并拉取独立 Python 3.12。
+   - 无 Git：自动改为下载官方 GitHub 源码压缩包，免装 Git。
+   - 无 Ollama：默认采用绿色版 llama-server + bge-m3-Q4_K_M.gguf（~418 MB，国内优先 ModelScope CDN 并校验 SHA-256）。
+   - 旧版 VC++：若系统 msvcp140.dll < 14.40，setup 会自动从微软官方补齐。
+   - 完整文档见 starter\README.md 与 AGENTS.md。

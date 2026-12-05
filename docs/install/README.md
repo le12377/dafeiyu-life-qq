@@ -1,5 +1,7 @@
 # 安装
 
+> **新版一键启动包提示**：不想逐件手装的话，直接下发布页的 `dafeiyu-life-qq-win.zip`（Windows）或 `dafeiyu-life-qq-linux.tar.gz`（Linux），解压到纯英文无空格路径后运行 `start.bat` / `./start.sh`。免预装 Python、Git、Ollama，自动装好 AstrBot + LLBot（默认 `native` 模式，无头纯协议加 `--llbot-mode direct`）+ 绿色版 `llama-server`（`bge-m3` Q4_K_M 约 418 MB），Windows 下旧版 VC++ 运行库（`msvcp140.dll < 14.40`）也会自动修。下面保留完整的手动安装记录，适合排障和进阶定制。
+
 按顺序来。每一步都写了本机实际装的是什么版本、什么路径、踩过什么坑。
 
 **文档分工**：视频教程那十章在 [../setup.md](../setup.md)；视频之外自己扩展的部分在 [../../README.md](../../README.md)；这里放的是**每一步的详细命令、参数与踩坑**，视频内的和视频外的都在这一份里。
@@ -7,10 +9,10 @@
 | 步骤 | 文档 | 装什么 | 本机版本 | 官方地址 |
 |---|---|---|---|---|
 | 1 | [astrbot.md](astrbot.md) | AstrBot Launcher + 三个组件 + 实例 | 4.29.4 | [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot/releases) |
-| 2 | [napcat.md](napcat.md) | NapCat 一键包 + 小号 QQ | 9.9.33-52230 | [NapNeko/NapCatQQ](https://github.com/NapNeko/NapCatQQ/releases) |
+| 2 | [llbot.md](llbot.md) | QQ 协议端：新装走 LLBot（一键包内置）；本机历史记录为 NapCat | LLBot / NapCat 9.9.33 | [LuckyLilliaBot](https://github.com/LuckyLilliaDev/LuckyLilliaBot) |
 | 3 | [tts.md](tts.md) | Breeze-TTS-2 本地语音 | 2 · v0.1.3 | [HoppouAI/Breeze-TTS-2.cpp](https://github.com/HoppouAI/Breeze-TTS-2.cpp/releases) |
 | 4 | [image.md](image.md) | ComfyUI + MOSS-Image 生图 | 12.1 GB 模型 | [Comfy-Org/Comfy-Desktop](https://github.com/Comfy-Org/Comfy-Desktop/releases) |
-| 5 | [ollama.md](ollama.md) | Ollama + bge-m3 嵌入模型 | 0.40.14 | [ollama.com/download](https://ollama.com/download/windows) |
+| 5 | [ollama.md](ollama.md) | 本地向量记忆（一键包默认绿色版 `llama-server` + `bge-m3` 约 418 MB；Ollama 仍可选） | llama.cpp / Ollama 0.40.14 | [ollama.com/download](https://ollama.com/download/windows) |
 | 6 | [obsidian.md](obsidian.md) | Obsidian + Local REST API | 5.5.2 | [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) |
 
 ## 要下的文件对照
@@ -41,17 +43,17 @@
 ## 装配顺序
 
 ```
-① AstrBot          ← 大脑，先有它
+① AstrBot                  ← 大脑，先有它
       ↓
-② NapCat           ← 让它的消息能进出 QQ
+② LLBot（旧机可复用 NapCat） ← 让它的消息能进出 QQ
       ↓
-③ 接上模型          ← 填 API key，能聊天了
+③ 接上模型                  ← 填 API key，能聊天了
       ↓
-④ Breeze TTS       ← 让它有声音
+④ 绿色版 llama-server + bge-m3 ← 一键包内置，免装 Ollama（Ollama 仍可选）
       ↓
-⑤ ComfyUI + anima  ← 让它能画图
+⑤ Breeze TTS（可选）        ← 让它有本地声音
       ↓
-⑥ Ollama + bge-m3  ← 让记忆能按语义检索（可选）
+⑥ ComfyUI + anima（可选）   ← 让它能本地画图
 ```
 
 **关键顺序**：一定要先做完 ① ② ③，确认能在 QQ 里正常收发文字，再去搞 ④ ⑤ ⑥ ⑦。本地语音、生图、向量记忆都是独立的大件，先上它们会让排查变得很混乱——你没法判断问题出在网络、配置、还是模型。
@@ -91,6 +93,7 @@
 |---|---|
 | 6185 | AstrBot 后台 |
 | 6199 | 反向 WS（AstrBot 做服务端） |
+| 3080 | LLBot 扫码登录 WebUI |
 | 8188 | ComfyUI |
 | 8137 | Breeze TTS |
 | 11434 | Ollama（记忆嵌入） |
@@ -127,9 +130,11 @@ Get-NetTCPConnection -LocalPort 6185,6199,8137,8188,11434 -State Listen
 
 [setup.md](../setup.md) 开头有一张**全仓库文档地图**，所有 md 文件都能从那儿找到。也可以直接跳到最想看的那份：
 
+- 一键启动包 CLI 与全部参数 → [starter/README.md](../../starter/README.md)
+- AI Agent 自动化部署说明 → [AGENTS.md](../../AGENTS.md) · [skill/dafeiyu-life/SKILL.md](../../skill/dafeiyu-life/SKILL.md)
 - 插件都是干什么的 → [plugins/README.md](../plugins/README.md)
 - 语音架构与三个已知故障 → [tts/README.md](../tts/README.md)
-- NapCat 连接细节与常见坑 → [napcat/README.md](../napcat/README.md)
+- LLBot / QQ 协议端连接与防风控（含旧版 NapCat 复用） → [llbot/README.md](../llbot/README.md)
 - 生图链路与参数理由 → [image/README.md](../image/README.md)
 - 记忆怎么长的 → [memory.md](../memory.md)
 - 她的人设全文 → [config/personas/大肥鱼.system_prompt.md](../../config/personas/大肥鱼.system_prompt.md)
