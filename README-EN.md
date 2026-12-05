@@ -21,7 +21,7 @@
 
 The owner sent **960** messages · she replied with **963** · **329** voice messages · **54** self-portraits · **79** memories
 
-2026-10-29 → 2026-11-11, with records on 12 of those days
+**New one-click starter package (Dec 2026 update)**
 
 </div>
 
