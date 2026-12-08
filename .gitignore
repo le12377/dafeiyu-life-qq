@@ -3,6 +3,8 @@ tools/secrets.local.json
 
 # 中间产物：含未脱敏原文（聊天、记忆、密钥），只留在本机
 _staging/
+.dafeiyu/
+dafeiyu-runtime/
 *.pyc
 __pycache__/
 

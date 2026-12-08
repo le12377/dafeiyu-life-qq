@@ -9,7 +9,8 @@
    cd dafeiyu-life-qq-linux
 
 2. 新手交互式极速部署（推荐）
-   ./start.sh                      # 打开菜单选 [1] 新手极速一键部署（只问 3 个问题）
+   ./start-web.sh                  # 一键启动可视化 Web 控制台 (http://127.0.0.1:18520，测试版)
+   ./start.sh                      # 或打开终端菜单选 [1] 新手极速一键部署（只问 3 个问题）
 
 3. 命令行 / 服务器 / AI Agent 全自动部署示例
    export NVIDIA_API_KEY="<你的免费nvapi密钥>"

@@ -217,6 +217,13 @@ HF_OFFICIAL_HOST = "https://huggingface.co"
 HF_CHINA_MIRROR_HOST = "https://hf-mirror.com"
 PYPI_OFFICIAL_INDEX = "https://pypi.org/simple/"
 PYPI_CHINA_MIRROR_INDEX = "https://mirrors.aliyun.com/pypi/simple/"
+# Verified China GitHub download mirror prefixes (used only when use_china_mirror=True;
+# release binaries must additionally pass SHA-256 verification against api.github.com digests)
+GITHUB_CHINA_MIRROR_PREFIXES: Tuple[str, ...] = (
+    "https://gh-proxy.org/",
+    "https://hk.gh-proxy.org/",
+    "https://ghproxy.vip/",
+)
 
 # PyTorch CUDA wheel index selection
 PYTORCH_WHEEL_INDEXES: Dict[str, str] = {

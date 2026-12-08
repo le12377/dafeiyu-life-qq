@@ -942,6 +942,17 @@ def cmd_sync_persona(args: argparse.Namespace) -> int:
     return 1
 
 
+def cmd_web(args: argparse.Namespace) -> int:
+    from .webui import serve_webui
+
+    return serve_webui(
+        host=str(getattr(args, "host", "127.0.0.1")),
+        port=int(getattr(args, "port", 18520)),
+        runtime_dir=getattr(args, "runtime_dir", None),
+        open_browser=not bool(getattr(args, "no_browser", False)),
+    )
+
+
 def run_interactive_menu(runtime_dir: Optional[str] = None) -> int:
     """Friendly interactive menu shown when user double-clicks start.bat or runs ./start.sh."""
     while True:
@@ -959,16 +970,20 @@ def run_interactive_menu(runtime_dir: Optional[str] = None) -> int:
         print("  [7] 克隆 Breeze 本地音色 (clone-voice)")
         print("  [8] 停止全部已托管服务")
         print("  [9] 自动检测环境（系统 / GPU / VC++ / 端口 / 镜像）")
+        print("  [W] 启动大肥鱼 Web 可视化控制台（推荐：浏览器图形界面一站式管理）")
         print("  [0] 退出")
         print("")
         try:
-            choice = input("请选择操作 [0-9]（新手首次使用请直接输入 1）: ").strip()
+            choice = input("请选择操作 [0-9/W]（推荐输入 W 打开图形界面，或 1 命令行部署）: ").strip()
         except (EOFError, KeyboardInterrupt):
             print("")
             return 0
 
         if choice == "0":
             return 0
+        if choice.lower() == "w":
+            main(["web", "--runtime-dir", str(rt)])
+            continue
         if choice == "1":
             rc = main(["setup", "--beginner", "--runtime-dir", str(rt)])
             new_rt = resolve_effective_runtime_dir(runtime_dir)
@@ -1153,6 +1168,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_sp = sub.add_parser("sync-persona", help="将 3431 字大肥鱼人设同步写入 AstrBot data_v4.db")
     p_sp.add_argument("--runtime-dir", default=argparse.SUPPRESS, help="运行与安装根目录")
     p_sp.set_defaults(func=cmd_sync_persona)
+
+    p_web = sub.add_parser("web", help="启动本地 Web 可视化控制台（前后端一体化，免额外依赖）")
+    p_web.add_argument("--runtime-dir", default=argparse.SUPPRESS, help="运行与安装根目录")
+    p_web.add_argument("--host", default="127.0.0.1", help="监听地址（默认 127.0.0.1，仅本机访问）")
+    p_web.add_argument("--port", type=int, default=18520, help="监听端口（默认 18520）")
+    p_web.add_argument("--no-browser", action="store_true", help="启动后不自动打开浏览器")
+    p_web.set_defaults(func=cmd_web)
 
     return parser
 

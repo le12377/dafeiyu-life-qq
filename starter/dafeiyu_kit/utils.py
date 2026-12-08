@@ -536,7 +536,7 @@ def download_file(
             except OSError:
                 pass
 
-        max_attempts = 4
+        max_attempts = 2 if len(candidates) > 1 else 4
         for attempt in range(max_attempts):
             try:
                 validate_http_url(candidate)

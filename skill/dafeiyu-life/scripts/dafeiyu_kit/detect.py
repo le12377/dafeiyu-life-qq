@@ -1039,7 +1039,7 @@ def _detect_network(skip_network: bool = False) -> NetworkProbe:
         return probe
 
     urls = {
-        "github": "https://api.github.com/zen",
+        "github": "https://github.com/robots.txt",
         "hf": "https://huggingface.co/api/models/HoppouAI/Breeze-TTS-2.cpp",
         "hf_mirror": "https://hf-mirror.com/api/models/HoppouAI/Breeze-TTS-2.cpp",
     }
@@ -1057,7 +1057,9 @@ def _detect_network(skip_network: bool = False) -> NetworkProbe:
     probe.hf_official_reachable = res.get("hf", False)
     probe.hf_mirror_reachable = res.get("hf_mirror", False)
 
-    if (not probe.hf_official_reachable) and probe.hf_mirror_reachable:
+    if probe.hf_mirror_reachable and (
+        (not probe.hf_official_reachable) or (not probe.github_reachable)
+    ):
         probe.china_network_likely = True
         probe.recommended_hf_host = HF_CHINA_MIRROR_HOST
         probe.recommended_pypi_index = PYPI_CHINA_MIRROR_INDEX

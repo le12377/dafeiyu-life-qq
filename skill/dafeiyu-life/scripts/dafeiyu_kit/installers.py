@@ -28,6 +28,7 @@ from .constants import (
     EMBED_GGUF_HF_REPO,
     EMBED_GGUF_MODELS,
     EMBED_GGUF_MODELSCOPE_REPO,
+    GITHUB_CHINA_MIRROR_PREFIXES,
     HF_CHINA_MIRROR_HOST,
     HF_OFFICIAL_HOST,
     LIVINGMEMORY_REPO_URL,
@@ -91,6 +92,26 @@ def _hf_urls_with_fallback(repo: str, file_path: str, hf_host: str) -> List[str]
     )
     alt = f"{alt_host}/{repo}/resolve/main/{file_path}"
     return [primary, alt]
+
+
+def _github_download_urls(
+    url: str,
+    *,
+    use_china_mirror: bool = False,
+    require_sha256: bool = True,
+    sha256_hex: Optional[str] = None,
+) -> List[str]:
+    """Expand a GitHub download URL with China mirror prefixes when enabled and SHA-256 verified."""
+    cleaned = (url or "").strip()
+    if not cleaned:
+        return []
+    if (
+        use_china_mirror
+        and cleaned.startswith("https://github.com/")
+        and (not require_sha256 or bool(sha256_hex))
+    ):
+        return [f"{prefix}{cleaned}" for prefix in GITHUB_CHINA_MIRROR_PREFIXES] + [cleaned]
+    return [cleaned]
 
 
 def _assert_inside_dir(target_resolved: Path, member_name: str) -> Path:
@@ -308,8 +329,8 @@ def ensure_uv(env: EnvReport) -> str:
     raise RuntimeError("uv 安装完成但未找到可执行文件，请重开终端后重试。")
 
 
-def _github_repo_zip_urls(repo_url: str) -> List[str]:
-    """Build official GitHub source archive .zip URLs for a GitHub repository URL."""
+def _github_repo_zip_urls(repo_url: str, *, use_china_mirror: bool = False) -> List[str]:
+    """Build GitHub source archive .zip URLs (with China mirror prefixes when enabled)."""
     sp = urllib.parse.urlsplit((repo_url or "").strip())
     if (sp.scheme or "").lower() != "https" or (sp.hostname or "").lower() not in (
         "github.com",
@@ -337,12 +358,20 @@ def _github_repo_zip_urls(repo_url: str) -> List[str]:
     for br in ("main", "master"):
         if br not in branches:
             branches.append(br)
-    return [f"https://github.com/{owner}/{repo}/archive/refs/heads/{br}.zip" for br in branches]
+    official = [f"https://github.com/{owner}/{repo}/archive/refs/heads/{br}.zip" for br in branches]
+    if not use_china_mirror:
+        return official
+    expanded: List[str] = []
+    for u in official:
+        for prefix in GITHUB_CHINA_MIRROR_PREFIXES:
+            expanded.append(f"{prefix}{u}")
+        expanded.append(u)
+    return expanded
 
 
-def _download_github_repo_zip(url: str, dest: Path) -> None:
+def _download_github_repo_zip(url: str, dest: Path, *, use_china_mirror: bool = False) -> None:
     """Download a GitHub repository as a .zip archive and extract it without requiring git."""
-    zip_urls = _github_repo_zip_urls(url)
+    zip_urls = _github_repo_zip_urls(url, use_china_mirror=use_china_mirror)
     if not zip_urls:
         raise RuntimeError(
             f"未检测到 git，且仅支持对 github.com 仓库自动免 Git 下载源码压缩包: {url}"
@@ -358,7 +387,7 @@ def _download_github_repo_zip(url: str, dest: Path) -> None:
             archive_path,
             fallback_urls=zip_urls[1:],
             resume=False,
-            timeout=180.0,
+            timeout=120.0,
             min_bytes=256,
         )
         extract_dir = tmp_path / "extracted"
@@ -382,7 +411,13 @@ def _download_github_repo_zip(url: str, dest: Path) -> None:
     ok(f"免 Git 源码下载并解压完成: {dest.name}")
 
 
-def _git_clone(url: str, dest: Path, *, depth: int = 1) -> None:
+def _git_clone(
+    url: str,
+    dest: Path,
+    *,
+    depth: int = 1,
+    use_china_mirror: bool = False,
+) -> None:
     if dest.is_dir() and any(dest.iterdir()):
         info(f"目录已存在，跳过克隆: {dest}")
         return
@@ -390,38 +425,58 @@ def _git_clone(url: str, dest: Path, *, depth: int = 1) -> None:
     git = find_executable(["git", "git.exe"])
     if not git:
         info(f"未检测到 git，自动改用 GitHub 源码压缩包免 Git 下载 ({dest.name})...")
-        _download_github_repo_zip(url, dest)
+        _download_github_repo_zip(url, dest, use_china_mirror=use_china_mirror)
         return
 
     dest.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [git, "-c", "http.version=HTTP/1.1", "clone"]
-    if depth > 0:
-        cmd.extend(["--depth", str(depth)])
-    cmd.extend([url, str(dest)])
-
     last_err = ""
-    max_attempts = 3
-    for attempt in range(max_attempts):
-        info(
-            f"克隆仓库: {url} -> {dest}"
-            if attempt == 0
-            else f"重试克隆仓库 ({attempt + 1}/{max_attempts}): {url}"
-        )
-        proc = run_cmd(cmd, timeout=300, capture=True)
-        if proc.returncode == 0:
-            ok(f"克隆完成: {dest.name}")
-            return
-        last_err = (proc.stderr or proc.stdout or "").strip()
-        if dest.exists():
-            shutil.rmtree(dest, ignore_errors=True)
-        if attempt < max_attempts - 1:
-            delay = 2.0 * (attempt + 1)
-            warn(f"克隆中断 ({last_err[:120]})，{delay:.0f} 秒后重试...")
-            time.sleep(delay)
+
+    if use_china_mirror and url.startswith("https://github.com/"):
+        clone_candidates = [f"{prefix}{url}" for prefix in GITHUB_CHINA_MIRROR_PREFIXES] + [url]
+        for idx, cand_url in enumerate(clone_candidates):
+            cmd = [git, "-c", "http.version=HTTP/1.1", "clone"]
+            if depth > 0:
+                cmd.extend(["--depth", str(depth)])
+            cmd.extend([cand_url, str(dest)])
+            info(
+                f"克隆仓库 ({idx + 1}/{len(clone_candidates)}): {cand_url} -> {dest}"
+            )
+            proc = run_cmd(cmd, timeout=120, capture=True)
+            if proc.returncode == 0:
+                ok(f"克隆完成: {dest.name}")
+                return
+            last_err = (proc.stderr or proc.stdout or "").strip()
+            if dest.exists():
+                shutil.rmtree(dest, ignore_errors=True)
+            warn(f"克隆源失败 ({last_err[:120]})，自动切换下一个源...")
+    else:
+        cmd = [git, "-c", "http.version=HTTP/1.1", "clone"]
+        if depth > 0:
+            cmd.extend(["--depth", str(depth)])
+        cmd.extend([url, str(dest)])
+
+        max_attempts = 3
+        for attempt in range(max_attempts):
+            info(
+                f"克隆仓库: {url} -> {dest}"
+                if attempt == 0
+                else f"重试克隆仓库 ({attempt + 1}/{max_attempts}): {url}"
+            )
+            proc = run_cmd(cmd, timeout=300, capture=True)
+            if proc.returncode == 0:
+                ok(f"克隆完成: {dest.name}")
+                return
+            last_err = (proc.stderr or proc.stdout or "").strip()
+            if dest.exists():
+                shutil.rmtree(dest, ignore_errors=True)
+            if attempt < max_attempts - 1:
+                delay = 2.0 * (attempt + 1)
+                warn(f"克隆中断 ({last_err[:120]})，{delay:.0f} 秒后重试...")
+                time.sleep(delay)
 
     warn(f"git clone 连续失败，自动回退为 GitHub 源码压缩包下载 ({dest.name})...")
     try:
-        _download_github_repo_zip(url, dest)
+        _download_github_repo_zip(url, dest, use_china_mirror=use_china_mirror)
         return
     except Exception as zip_exc:
         raise RuntimeError(
@@ -469,7 +524,7 @@ def install_astrbot(profile: UserProfile, env: EnvReport) -> Tuple[bool, str]:
         _install_optional_astrbot_plugins(profile, uv_exe=uv_opt, py_exe=existing_py)
         return True, f"已复用现有 AstrBot ({astr_dir})"
 
-    _git_clone(ASTRBOT_REPO_URL, astr_dir)
+    _git_clone(ASTRBOT_REPO_URL, astr_dir, use_china_mirror=profile.use_china_mirror)
 
     uv = ensure_uv(env)
     venv_dir = astr_dir / ".venv"
@@ -567,7 +622,7 @@ def _install_optional_astrbot_plugins(
     if profile.components.comfyui and profile.install_anima_master:
         dst = plugins_dir / "astrbot_plugin_anima_master"
         try:
-            _git_clone(ANIMA_MASTER_REPO_URL, dst)
+            _git_clone(ANIMA_MASTER_REPO_URL, dst, use_china_mirror=profile.use_china_mirror)
             ensure_moss_workflow_in_anima_plugin(profile)
             _install_plugin_requirements(profile, dst, uv_exe=uv_exe, py_exe=py_exe)
         except Exception as exc:
@@ -576,7 +631,7 @@ def _install_optional_astrbot_plugins(
     if profile.components.ollama and profile.install_livingmemory:
         dst = plugins_dir / "astrbot_plugin_livingmemory"
         try:
-            _git_clone(LIVINGMEMORY_REPO_URL, dst)
+            _git_clone(LIVINGMEMORY_REPO_URL, dst, use_china_mirror=profile.use_china_mirror)
             _install_plugin_requirements(profile, dst, uv_exe=uv_exe, py_exe=py_exe)
         except Exception as exc:
             warn(f"克隆 astrbot_plugin_livingmemory 失败（可稍后在 AstrBot 插件市场安装）: {exc}")
@@ -1090,9 +1145,16 @@ def install_llbot(
             info(f"检测到已缓存的 LLBot {tag} ({asset_name})，正在校验...")
         else:
             info(f"正在下载 LLBot (LuckyLilliaBot) {tag} ({asset_name})...")
-        download_file(
+        dl_urls = _github_download_urls(
             dl_url,
+            use_china_mirror=profile.use_china_mirror,
+            require_sha256=True,
+            sha256_hex=sha256_hex,
+        )
+        download_file(
+            dl_urls[0],
             archive_path,
+            fallback_urls=dl_urls[1:],
             min_bytes=512 * 1024,
             expected_sha256=sha256_hex,
         )
@@ -1290,9 +1352,16 @@ def install_breeze(
         dl_dir = Path(profile.runtime_dir).resolve() / "downloads"
         archive_path = dl_dir / asset_name
         info(f"正在下载 Breeze-TTS-2 {tag} ({asset_name})...")
-        download_file(
+        dl_urls = _github_download_urls(
             dl_url,
+            use_china_mirror=profile.use_china_mirror,
+            require_sha256=True,
+            sha256_hex=sha256_hex,
+        )
+        download_file(
+            dl_urls[0],
             archive_path,
+            fallback_urls=dl_urls[1:],
             min_bytes=1024 * 1024,
             expected_sha256=sha256_hex,
         )
@@ -1427,7 +1496,7 @@ def install_comfyui(
     profile.comfyui_shared_models_dir = str(shared_dir)
 
     if not (comfy_dir / "main.py").is_file():
-        _git_clone(COMFYUI_REPO_URL, comfy_dir)
+        _git_clone(COMFYUI_REPO_URL, comfy_dir, use_china_mirror=profile.use_china_mirror)
     else:
         ok(f"复用已有 ComfyUI 目录: {comfy_dir}")
 
@@ -1817,9 +1886,16 @@ def install_embedding_llama_server(
             info(f"检测到已缓存的绿色版 llama-server {tag} ({asset_name})，正在校验...")
         else:
             info(f"正在下载绿色版 llama-server {tag} ({asset_name})（免安装 Ollama）...")
-        download_file(
+        dl_urls = _github_download_urls(
             dl_url,
+            use_china_mirror=profile.use_china_mirror,
+            require_sha256=True,
+            sha256_hex=sha256_hex,
+        )
+        download_file(
+            dl_urls[0],
             archive_path,
+            fallback_urls=dl_urls[1:],
             min_bytes=1024 * 1024,
             expected_sha256=sha256_hex,
             timeout=120.0,

@@ -25,6 +25,7 @@ from dafeiyu_kit.detect import detect_environment
 from dafeiyu_kit.doctor import format_doctor_report, run_doctor
 from dafeiyu_kit.installers import (
     _git_clone,
+    _github_download_urls,
     _github_repo_zip_urls,
     _install_optional_astrbot_plugins,
     _normalize_breeze_layout,
@@ -567,6 +568,38 @@ class TestInstallersAndDoctor(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+
+    def test_china_github_mirror_requires_sha256_for_binaries(self) -> None:
+        from unittest import mock
+
+        bin_url = "https://github.com/ggml-org/llama.cpp/releases/download/b13065/llama.zip"
+        # Disabled -> official only
+        self.assertEqual(
+            _github_download_urls(bin_url, use_china_mirror=False, require_sha256=True, sha256_hex="a" * 64),
+            [bin_url],
+        )
+        # Enabled WITHOUT sha256 -> MUST stay official only (never untrusted MITM binary!)
+        self.assertEqual(
+            _github_download_urls(bin_url, use_china_mirror=True, require_sha256=True, sha256_hex=None),
+            [bin_url],
+        )
+        # Enabled WITH sha256 -> verified China mirrors first, official fallback last
+        mirrored = _github_download_urls(
+            bin_url, use_china_mirror=True, require_sha256=True, sha256_hex="a" * 64
+        )
+        self.assertGreater(len(mirrored), 1)
+        self.assertTrue(mirrored[0].startswith("https://gh-proxy.org/https://github.com/"))
+        self.assertEqual(mirrored[-1], bin_url)
+
+        with mock.patch(
+            "dafeiyu_kit.installers.http_get_json",
+            return_value=(200, {"default_branch": "master"}),
+        ):
+            zip_urls = _github_repo_zip_urls(
+                "https://github.com/AstrBotDevs/AstrBot.git", use_china_mirror=True
+            )
+        self.assertTrue(zip_urls[0].startswith("https://gh-proxy.org/https://github.com/"))
+        self.assertIn("https://github.com/AstrBotDevs/AstrBot/archive/refs/heads/master.zip", zip_urls)
 
 
 if __name__ == "__main__":
