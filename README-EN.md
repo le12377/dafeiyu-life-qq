@@ -2,8 +2,10 @@
 >
 > **Quick start (5 minutes):** ① AstrBot → ② LLBot (QQ adapter) → ③ connect a model (DeepSeek, or NVIDIA's free API) → ④ copy `config/` and replace every `<...>` placeholder. Full steps: [docs/setup-EN.md](docs/setup-EN.md) · Ready-made skill package: [skill/dafeiyu-life](skill/dafeiyu-life)
 >
-> **One-click starter (zero prerequisites, start here):** [Windows (`dafeiyu-life-qq-win.zip`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Linux (`dafeiyu-life-qq-linux.tar.gz`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Skill Package (`dafeiyu-life-skills.zip`, 47 files)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Releases](https://github.com/le12377/dafeiyu-life-qq/releases)
-> - **Zero prerequisites**: Extract to an ASCII-only path without spaces and run `start.bat` / `./start.sh` — auto-bootstraps `uv` + Python 3.12, Git-less zip fallback, portable `llama-server` + `bge-m3`, and Windows VC++ 14.40+ auto-fix.
+> **One-click starter (zero prerequisites, start here):**
+> - **Stable (`v1.4`)**: [Windows (`dafeiyu-life-qq-win.zip`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Linux (`dafeiyu-life-qq-linux.tar.gz`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Skill Package (`dafeiyu-life-skills.zip`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest)
+> - **Web Control Center (`v1.5-beta.1` Pre-release)**: [GitHub Pre-release](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit Mirror (China)](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [All Releases](https://github.com/le12377/dafeiyu-life-qq/releases)
+> - **Zero prerequisites**: Extract to an ASCII-only path without spaces and double-click `start-web.bat` (`./start-web.sh` on Linux/macOS) for the browser UI, or run `start.bat` / `./start.sh` for the CLI menu — auto-bootstraps `uv` + Python 3.12, SHA-256 verified China mirrors, portable `llama-server` + `bge-m3`, and Windows VC++ 14.40+ auto-fix.
 > - **Auto-wired core**: AstrBot + LLBot (`native` mode by default; add `--llbot-mode direct` for headless pure protocol; both modes need a free Auth Token — register with WeChat at auth.luckylillia.com) + free NVIDIA API (or DeepSeek), with optional Breeze-TTS-2 and ComfyUI.
 > - **Headless / AI Agent deploy**: `./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <main QQ> --bot-qq <bot QQ>`
 >
@@ -41,10 +43,29 @@ The repo holds three concrete things: cleanly redacted configs ready to copy, st
 
 | What you want | Where to go |
 |---|---|
+| Launch the browser Web Control Center | Download [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) ([AtomGit Mirror](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)) and run `start-web.bat` / `./start-web.sh` |
 | Step-by-step 10-chapter setup guide | [docs/setup-EN.md](docs/setup-EN.md) |
 | See the commands and pitfalls for each step | [docs/install/README.md](docs/install/README.md) |
 | Jump straight to the advanced extensions | Keep reading below |
 | Copy the configs directly | [config/](config/) |
+
+---
+
+## Integrated Web Control Center (`v1.5-beta.1`)
+
+Prefer a visual interface over terminal menus and manual JSON edits? **`v1.5-beta.1`** ships an integrated local Web Control Center (`http://127.0.0.1:18520`) built purely on Python's stdlib and zero-build vanilla web assets:
+
+- **One-click zero-prereq launch**: Double-click `start-web.bat` on Windows (or `./start-web.sh` on Linux/macOS) — automatically bootstraps `uv` + standalone Python 3.12 if missing.
+- **7 visual panels**: Overview Dashboard (Light / Dark dual themes), 4-Step Setup Wizard (live SSE progress & log streaming), Service Orchestration (dependency-ordered start/stop, port health checks, on-demand password reveal), Full-Stack Doctor, Persona Studio (direct `data_v4.db` sync), Growth Analytics, and Local Secret Scanner.
+- **Loopback security & China mirrors**: Strictly bound to `127.0.0.1` with per-session CSRF tokens and secret masking; optional China mirrors accelerate GitHub fetches while enforcing official SHA-256 verification for all executable release binaries.
+
+<div align="center">
+<img src="media/webui-overview.png" width="780" alt="Dafeiyu Integrated Web Control Center Overview">
+</div>
+
+| Service Orchestration & Live Logs | End-to-End Doctor (incl. 1024-dim embedding probe) |
+|---|---|
+| <img src="media/webui-services.png" alt="Services 3/3 Healthy"> | <img src="media/webui-doctor.png" alt="Doctor PASS 14 · FAIL 0"> |
 
 ---
 
@@ -352,6 +373,7 @@ Without local image generation and voice, AstrBot + LLBot + portable `llama-serv
 
 | What you want | See |
 |---|---|
+| **Integrated Web Control Center** | `start-web.bat` · `start-web.sh` · [starter/webui/](starter/webui/) · [starter/dafeiyu_kit/webui.py](starter/dafeiyu_kit/webui.py) |
 | **One-click starter CLI & all flags** | [starter/README.md](starter/README.md) |
 | **Platform quickstart cheat sheets** | [QUICKSTART-WINDOWS.txt](QUICKSTART-WINDOWS.txt) · [QUICKSTART-LINUX.txt](QUICKSTART-LINUX.txt) |
 | **AI Agent / headless automation guide** | [AGENTS.md](AGENTS.md) · [skill/dafeiyu-life/SKILL.md](skill/dafeiyu-life/SKILL.md) |
