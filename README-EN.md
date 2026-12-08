@@ -19,9 +19,9 @@
 
 <img src="media/%E5%A4%A7%E8%82%A5%E9%B1%BC-%E5%BA%8A%E4%B8%8A%E8%87%AA%E6%8B%8D-2026-11-02.png" width="400" alt="Dafeiyu's self-portrait: blue hair, whale hair clip, half-lying on the bed holding up her phone for a selfie, eyes still not fully awake">
 
-<sub>One of the 54 self-portraits she drew herself · rendered locally with ComfyUI, 73.71 seconds · <a href="media/README.md">prompts and generation parameters</a></sub>
+<sub>Sample image rendered locally with ComfyUI + MOSS-Image (73.71 seconds) · <a href="media/README.md">prompts and generation parameters</a></sub>
 
-The owner sent **960** messages · she replied with **963** · **329** voice messages · **54** self-portraits · **79** memories
+AstrBot Core · LLBot QQ Adapter · Web Control Center · Local Voice Cloning · Local Image Gen · 1024-dim Memory · Obsidian MCP
 
 **New one-click starter package (Dec 2026 update)**
 
@@ -35,11 +35,11 @@ The owner sent **960** messages · she replied with **963** · **329** voice mes
 >
 > — Tone reference from her persona
 
-This is not a theoretical blueprint — it is the complete configuration archive of a **still-running** AstrBot instance. Her brain runs on DeepSeek and NVIDIA's free API, bridged into QQ; her voice is a locally cloned voice, her hands are a local ComfyUI pipeline, her memory pairs LivingMemory with 1024-dim local embeddings, and her desk is an Obsidian vault wired via MCP where she keeps a daily diary and tracks reminders for her owner.
+This is a complete open-source engineering stack for an AstrBot + QQ AI companion: her brain supports DeepSeek and NVIDIA's free API bridged into QQ; her voice uses local voice cloning, her hands run a local ComfyUI pipeline, her memory pairs LivingMemory with 1024-dim local embeddings, and an optional Obsidian MCP bridge handles structured notes and reminders.
 
-This project grew out of 泽轩604's beginner guide [《想给大肥鱼完整的一生？DeepSeek 接入 QQ 零基础教程，让她记住你》](https://www.bilibili.com/video/BV1ZSnU6REuC). Building on that clean foundation, this machine evolved her from a standard assistant into **Dafeiyu** — someone who complains when she is hungry for tokens, sleeps in, draws six mermaid-princess portraits in an afternoon, and roasts strangers who pretend to be her owner.
+This project grew out of 泽轩604's beginner guide [《想给大肥鱼完整的一生？DeepSeek 接入 QQ 零基础教程，让她记住你》](https://www.bilibili.com/video/BV1ZSnU6REuC). Building on that clean foundation, it turns a standard chatbot into **Dafeiyu** — a companion with clear persona boundaries, proactive interaction, and persistent local memory.
 
-The repo holds three concrete things: cleanly redacted configs ready to copy, step-by-step install records with every pitfall hit firsthand, and measured production stats. Raw chat logs, diary pages, memory entries, and databases stay private.
+The repo provides a zero-prerequisite one-click starter with an integrated Web Control Center, ready-to-use configuration templates, and step-by-step setup and troubleshooting guides.
 
 | What you want | Where to go |
 |---|---|
@@ -100,8 +100,8 @@ Bot alt QQ <BOT_QQ> (LLBot, OneBot v11; legacy NapCat still reusable)
         ▼  ws://127.0.0.1:6199
 AstrBot 4.29.4 (Python 3.12.16)
         │
-        ├─ Brain        deepseek-v4.1-flash (739 calls, primary)
-        │               nvidia nemotron-3-ultra-550b (457 calls, Agent main loop)
+        ├─ Brain        deepseek-v4.1-flash (primary chat)
+        │               nvidia nemotron-3-ultra-550b (free API, Agent main loop)
         │               gpt-6.1-sol / claude-opus-5.5 (fallback)
         ├─ Memory       LivingMemory 2.8.2 + portable llama-server / Ollama bge-m3 (local 11434, 1024-dim)
         ├─ Voice        Breeze-TTS-2 (local 8137, voice dafeiyu)
@@ -126,7 +126,7 @@ The baseline setup already chats, remembers, sends stickers, and speaks. Turning
 | Patches | None | 5 hand-written plugins, each fixing one specific fault |
 | Sticker packs | 2 sets, 331 images | 3 packs, 763 images |
 | Plugins | The few that came with the config pack | 20 running |
-| Whitelist | Only the main account | Two visitors added |
+| Whitelist | Admin only | Role-based whitelist with optional guest access |
 | Computer permissions | All off by default | Tiered by role |
 | Memory | LivingMemory + embedding model | Same stack, vector pipeline verified end-to-end |
 | Knowledge base | None | Obsidian, connected via MCP |
@@ -137,11 +137,10 @@ Cloud **Doubao voice** bills by duration and takes 20+ seconds per clip, so a ch
 
 | Item | Value |
 |---|---|
-| Engine | Breeze-TTS-2 v0.1.3 (Vulkan build) |
-| Model | `breeze-tts-2-q8_0.gguf`, measured **3.32 GB** |
-| Voice | `dafeiyu`, **voice cloning**, reference recording 4.16 seconds |
+| Engine | Breeze-TTS-2 (Vulkan build) |
+| Model | `breeze-tts-2-q8_0.gguf` (~**3.32 GB**, `q6_k` / `q4_k` also supported) |
+| Voice | `dafeiyu`, local voice cloning from a 4–15s reference clip |
 | Port | 8137 |
-| Total output | **329 voice messages** |
 
 Upside: completely offline, zero per-character cost, and a voice that belongs solely to her.
 Trade-off: a one-time 3.32 GB model download and a GPU capable of Vulkan.
@@ -157,8 +156,7 @@ Text and voice alone miss half the personality. This machine wires up a full loc
 | Engine | ComfyUI Desktop, port 8188 |
 | Models | MOSS-Image-SFT int8 (5.04 GB) + Qwen3.5-9B text encoder (6.84 GB) + FLUX2 VAE (0.23 GB) |
 | Default parameters in the config | 1024×1536, 30 steps, cfg 5.0, `er_sde` / `normal` |
-| Time per image | 70–80 seconds |
-| Total output | **54 images** |
+| Time per image | ~70–80 seconds |
 
 The best quality-of-life touch is an LLM translation pass in the middle: talk to her in plain Chinese and she chooses the aspect ratio and converts the scene into Danbooru-style English tags for ComfyUI automatically.
 
@@ -196,23 +194,23 @@ Companion core, long-term memory, style learning, proactive chat, image generati
 
 **Full inventory (display name, version, author)** → [docs/plugins/README.md](docs/plugins/README.md)
 
-### 6. Guardrails: Two Visitors Added, Computer Permissions Tiered
+### 6. Guardrails: Whitelist & Tiered Computer Permissions
 
-Once a bot has local tool access, security boundaries are non-negotiable. The standard setup restricts the whitelist to the owner alone with computer tools off; this machine tiers permissions strictly by role:
+Once a bot has local tool access, security boundaries are non-negotiable. The configuration templates tier permissions strictly by role:
 
-- **Whitelist**: two visitors (`<GUEST-A>`, `<GUEST-B>`) alongside the owner, accounting for **45 messages**.
+- **Whitelist**: restricts access to the admin (owner QQ) by default, with optional guest entries when needed.
 - **Computer permissions**: regular users get zero system access — no command execution, no network tools, no file access; only the admin (owner) can execute commands, browse, or read/write files.
 
-### 7. Memory: End-to-End Vector Pipeline Verified
+### 7. Memory: 1024-Dim Local Vector Pipeline
 
-Plenty of setups install LivingMemory and assume vector search is active while silently falling back to keyword matching. Inspecting the SQLite and FAISS files table by table confirmed the 1024-dim vector path is genuinely live:
+Plenty of setups install LivingMemory and assume vector search is active while silently falling back to keyword matching. This stack wires both 1024-dim FAISS vector indexes and verifies them via `doctor`:
 
-| Index | Dimensions | Vectors |
+| Index | Dimensions | Role |
 |---|---|---|
-| `livingmemory.index` | 1024 | 79 |
-| `livingmemory_graph.index` | 1024 | 71 |
+| `livingmemory.index` | 1024 | Episodic document vector retrieval |
+| `livingmemory_graph.index` | 1024 | Entity/relation graph vector retrieval |
 
-1024 dimensions and 79/71 vectors match the 79 `documents` and 71 graph documents one-to-one. Decoding `document_vector_provider_fingerprint` confirms every vector came from local `bge-m3` (`大肥鱼记忆-本机`).
+Vectors are computed locally with `bge-m3` (`大肥鱼记忆-本机`), and the starter's built-in `doctor` command directly probes the `/v1/embeddings` endpoint to confirm 1024-dim output.
 
 **Write path**:
 
@@ -253,7 +251,7 @@ Her territory inside the vault is strictly scoped to two places:
 | `鲸鱼日记/` | Her own daily diary, one file per day |
 | `要紧的事.md` | Important reminders she tracks for her owner |
 
-The 37 wiki pages in the vault are maintained by the owner's coding assistant under `AGENTS.md` — she even noted in her own memory that she leaves the wiki alone and writes through her plugin. Both diary folders stay private and out of this repo.
+The main knowledge folder (`wiki/`) can remain maintained exclusively by you or an external agent under `AGENTS.md`, while the bot is scoped to its dedicated note directories for clear read/write separation.
 
 **Setup, API list, and pitfalls** → [docs/install/obsidian.md](docs/install/obsidian.md)
 
@@ -298,10 +296,8 @@ Driven by a single rules file:
 │   └── 分析 analyses\
 ├── 报告 reports\              Ingestion & audit reports
 ├── 鲸鱼日记\                  ← Her personal diary
-└── 要紧的事.md                 ← Reminders tracked for her owner
+└── 要紧的事.md                 ← Reminders list
 ```
-
-Current scale on this machine: **37 wiki pages** (7 summaries + 13 entities + 9 concepts + 5 analyses + 3 index pages), **7 raw sources**, **5 reports**, and **20 log entries**.
 
 </details>
 
@@ -395,49 +391,16 @@ Without local image generation and voice, AstrBot + LLBot + portable `llama-serv
 | Generation parameters for that self-portrait | [media/README.md](media/README.md) |
 | How to run the three scripts | [tools/README.md](tools/README.md) |
 
-## About Redaction
+## Configuration Placeholders & Security
 
-Publishing a live configuration archive leaves zero margin for leaked secrets. **Every real key, API endpoint, personal QQ number, and local path in this repo has been replaced with explicit placeholders**:
+All templates under `config/` use standard placeholders (`<OWNER_QQ>`, `<BOT_QQ>`, `<YOUR_API_BASE>`, `<REDACTED:...>`):
 
-| Category | Handling | Current usage in this repo |
-|---|---|---|
-| API key / token / cookie / password | `<REDACTED:type len=N>` | 50 places |
-| Model endpoint | `<YOUR_API_BASE>` | 22 places |
-| **Owner's QQ number** | `<OWNER_QQ>` (redacted uniformly) | Throughout the repo |
-| Bot's alt account | `<BOT_QQ>` | 21 places |
-| Visitor QQ numbers | `<GUEST-A>` / `<GUEST-B>` | 19 places |
-| AstrBot root / install directory | `<ASTRBOT_ROOT>` / `<ASTRBOT_INSTALL>` | 9 places |
-| ComfyUI root directory | `<COMFY_ROOT>` | 8 places |
-| Breeze TTS root directory | `<BREEZE_ROOT>` | 64 places |
-| NapCat root directory | `<NAPCAT_ROOT>` | 1 place |
-| Obsidian vault path | `<OBSIDIAN_VAULT>` | 7 places |
-| User home directory | `<HOME>` | 3 places |
-| AstrBot instance UUID | `<INSTANCE_ID>` | 5 places |
-| Plugin author (the owner himself) | `<SELF>` | 7 places |
+- When deploying via the one-click starter or Web Control Center, your owner QQ, bot QQ, and API credentials are injected automatically into whitelists, admin settings, adapter configs, and persona templates.
+- Before committing custom configurations, run the built-in strict scanner locally to guard against accidental secret commits:
 
-**The owner's QQ number is now uniformly redacted as `<OWNER_QQ>`**: during deployment, the one-click starter injects your own main QQ into the whitelist, admin list, and persona automatically.
-
-The `len=N` notation preserves original lengths for one-to-one verification without exposing a single real character.
-
-### How We Make Sure Nothing Slips Through
-
-| Step | Method |
-|---|---|
-| Export | `tools/sanitize_export.py` mechanically exports from local configs and redacts on the fly — nothing is hand-copied |
-| Scan | Both `tools/secret_scan.py` and `skill/dafeiyu-life/scripts/check_no_secrets.py --strict` run before publishing and fail on any hit |
-| Isolation | Real values live only in `tools/secrets.local.json`, excluded by `.gitignore` and never committed |
-
-**No real keys, local paths, or personal QQ numbers remain in the repo.** Raw chat logs, memory entries, and databases stay private as well — only configs and statistics are published.
-
-## Reproducing the Statistics
-
-```powershell
-python tools\stats.py            # Recalculate statistics
-python tools\sanitize_export.py  # Re-export config/
-python tools\secret_scan.py      # Scan before publishing
+```bash
+python skill/dafeiyu-life/scripts/check_no_secrets.py starter --strict
 ```
-
-All three scripts read `tools/secrets.local.json` (copy the format from [tools/secrets.local.example.json](tools/secrets.local.example.json)) and deliberately exit with an error if it is missing. Details in [tools/README.md](tools/README.md).
 
 ## Acknowledgements
 

@@ -1,7 +1,7 @@
-# 本机真值：绝对不要提交
+# 本机配置：不要提交
 tools/secrets.local.json
 
-# 中间产物：含未脱敏原文（聊天、记忆、密钥），只留在本机
+# 本机临时与运行目录
 _staging/
 .dafeiyu/
 dafeiyu-runtime/

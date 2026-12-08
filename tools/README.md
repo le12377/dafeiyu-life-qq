@@ -62,4 +62,4 @@ $py = '<ASTRBOT_ROOT>\venv\Scripts\python.exe'
 & $py tools\secret_scan.py --strict            # 必须输出 CLEAN
 ```
 
-`_staging/` 是本机中间产物（含聊天原文），不入库，已 gitignore。
+`_staging/` 为本机临时构建目录，已加入 `.gitignore`。
