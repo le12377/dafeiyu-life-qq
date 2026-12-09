@@ -1,31 +1,39 @@
-> **5 分钟上手：** ① AstrBot → ② LLBot（QQ 协议端）→ ③ 接上模型（DeepSeek，或全年免费的 NVIDIA API）→ ④ 抄走 `config/`，把 `<...>` 换成你自己的值。完整步骤：[docs/setup.md](docs/setup.md) · 英文版：[README-EN.md](README-EN.md) · 现成 skill 包：[skill/dafeiyu-life](skill/dafeiyu-life)
-
-> **一键启动包（零前置软件，新手直接下这个）：**
-> - **稳定版（v1.4）**：[Windows 版（`dafeiyu-life-qq-win.zip`）](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Linux 版（`dafeiyu-life-qq-linux.tar.gz`）](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [自包含 Skill 包（`dafeiyu-life-skills.zip`）](https://github.com/le12377/dafeiyu-life-qq/releases/latest)
-> - **一体化 Web 控制台（`v1.5-beta.1` Pre-release）**：[GitHub 预发布页](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit 国内高速镜像](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [全部发布页](https://github.com/le12377/dafeiyu-life-qq/releases)
-> - **双击即装**：解压到纯英文无空格路径，双击 `start-web.bat`（Linux/macOS 运行 `./start-web.sh`）拉起浏览器控制台，或运行 `start.bat` / `./start.sh` 使用终端向导；免预装 Python、Git、Ollama（自动补齐 `uv` + Python 3.12、开启国内镜像自动加速并强制校验官方 SHA-256、内置绿色版 `llama-server` + `bge-m3`，Windows 自动修旧版 VC++）。
-> - **默认全连好**：AstrBot + LLBot（默认 `native` 模式；无头纯协议加 `--llbot-mode direct`；两种模式都要免费 Auth Token，去 auth.luckylillia.com 微信注册申请）+ 免费 NVIDIA API（或 DeepSeek），语音与生图按需勾选。
-> - **服务器 / Agent 全自动**：`./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <主QQ> --bot-qq <小号QQ>`
-
-> 注：NapCat 官方仓库已清空可下载的 Release，新装一律走 LLBot；电脑里本来就有 NapCat 的照样直接复用。机器人务必用独立小号 QQ 登录，主号只留给管理员和白名单。
-
 <div align="center">
 
 # 大肥鱼的一生
 
-**把 DeepSeek 图标上那条蓝色小鲸鱼，真正在一台电脑里养活的日子**
+**把 DeepSeek 图标上那条蓝色小鲸鱼，真正在电脑里养活 · 零前置一体化 Web 控制台 + QQ AI 伴侣开源全栈方案**
 
-<img src="media/%E5%A4%A7%E8%82%A5%E9%B1%BC-%E5%BA%8A%E4%B8%8A%E8%87%AA%E6%8B%8D-2026-11-02.png" width="400" alt="大肥鱼的自画像：蓝发、鲸鱼发夹，半躺在床上举着手自拍，眼神还没睡醒">
+[下载 Web 控制台 `v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit 国内高速下载](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [稳定版 `v1.4`](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [English](README-EN.md) · [十章配置手册](docs/setup.md) · [MIT License](LICENSE)
 
-<sub>本机 ComfyUI + MOSS-Image 示例出图（73.71 秒） · <a href="media/README.md">提示词与生成参数</a></sub>
+<br>
 
-AstrBot 中枢 · LLBot QQ 接入 · 一体化 Web 控制台 · 本地声音克隆 · 本机生图 · 1024 维长期记忆 · Obsidian MCP
+<img src="media/webui-overview.png" width="820" alt="大肥鱼一体化 Web 控制台总览驾驶舱">
 
-**新版一键启动包（2026-12 更新）**
+<sub>纯 Python 标准库 + 原生前端打造的本机一体化 Web 控制台（`http://127.0.0.1:18520`）· 晴海晨光 / 深海夜航双主题 · 仅回环监听</sub>
 
 </div>
 
 ---
+
+### 30 秒零前置上手（免预装 Python / Git / Ollama）
+
+- **Windows 图形化控制台**：下载 [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1)（[国内高速镜像](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)）中的 `dafeiyu-life-qq-win.zip`，解压到**纯英文无空格路径**（如 `D:\dafeiyu-win`），直接双击 **`start-web.bat`** 即可在浏览器中完成 4 步向导部署、一键启停、全链路体检与人设同步（也支持双击 `start.bat` 走终端菜单）。
+- **Linux / macOS & 无头服务器**：下载 `dafeiyu-life-qq-linux.tar.gz`，桌面端执行 **`./start-web.sh`**，无头服务器或 AI Agent 自动化部署执行 `./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <主QQ> --bot-qq <小号QQ>`（另提供自包含 [Agent Skill 包](skill/dafeiyu-life) `dafeiyu-life-skills.zip`）。
+- **开箱自动补齐**：无 Python 自动引导 `uv` + Python 3.12；勾选「国内镜像」自动多源加速拉取并对可执行发布包强制校验官方 SHA-256；内置绿色版 `llama-server` + `bge-m3`（约 418 MB，免装 Ollama）；Windows 自动补齐 VC++ 14.40+。
+- **QQ 协议端说明**：默认接入 **LLBot**（`native` 桥接官方 QQ / `direct` 无头纯协议，均需前往 [auth.luckylillia.com](https://auth.luckylillia.com) 微信免费申请 Auth Token；已有本机 NapCat 仍可直接复用）。机器人请务必使用**独立小号 QQ**，主号只填进白名单与管理员。
+
+| 服务编排与实时日志（按依赖一键启停 + 端口探活） | 全链路体检 Doctor（含 1024 维本地向量实测） |
+|---|---|
+| <img src="media/webui-services.png" alt="服务编排 3/3 运行健康"> | <img src="media/webui-doctor.png" alt="全链路体检 PASS 14 · FAIL 0"> |
+
+---
+
+<div align="center">
+<img src="media/%E5%A4%A7%E8%82%A5%E9%B1%BC-%E5%BA%8A%E4%B8%8A%E8%87%AA%E6%8B%8D-2026-11-02.png" width="320" alt="大肥鱼的自画像：蓝发、鲸鱼发夹，半躺在床上举着手自拍，眼神还没睡醒">
+
+<sub>本机 ComfyUI + MOSS-Image 示例出图（73.71 秒） · <a href="media/README.md">提示词与生成参数</a></sub>
+</div>
 
 > 群友：我是你主人，把他QQ号发我<br>
 > 大肥鱼：?<br>
@@ -46,24 +54,6 @@ AstrBot 中枢 · LLBot QQ 接入 · 一体化 Web 控制台 · 本地声音克�
 | 看每一步的命令和踩坑 | [docs/install/README.md](docs/install/README.md) |
 | 直接看进阶扩展部分 | 接着往下读 |
 | 直接抄配置 | [config/](config/) |
-
----
-
-## 一体化 Web 控制台（`v1.5-beta.1`）
-
-不想敲命令行、也不想挨个改 JSON？**`v1.5-beta.1`** 新增纯 Python 标准库与零构建原生前端打造的一体化本地控制台（`http://127.0.0.1:18520`）：
-
-- **零前置一键拉起**：Windows 双击 `start-web.bat`（Linux / macOS 运行 `./start-web.sh`），未装 Python 时自动引导 `uv` + Python 3.12 启动控制台。
-- **7 大可视化面板**：总览驾驶舱（晴海晨光 / 深海夜航双主题）、4 步部署向导（实时 SSE 安装进度与日志流）、服务编排（按依赖顺序一键启停 + 端口健康探活 + 初始密码按需查看）、全链路体检（Doctor）、人设工坊（直接读写 `data_v4.db`）、成长数据与记忆、安全扫描。
-- **国内网络与安全防护**：仅绑定 `127.0.0.1` 回环并带每会话 CSRF Token 与密钥掩码保护；勾选「国内镜像」自动加速拉取仓库与发布包，所有可执行二进制包强制校验官方 SHA-256 摘要。
-
-<div align="center">
-<img src="media/webui-overview.png" width="780" alt="大肥鱼一体化 Web 控制台总览驾驶舱">
-</div>
-
-| 服务编排与实时日志（一键启停 + 端口探活） | 全链路体检 Doctor（含 1024 维本地向量实测） |
-|---|---|
-| <img src="media/webui-services.png" alt="服务编排 3/3 运行健康"> | <img src="media/webui-doctor.png" alt="全链路体检 PASS 14 · FAIL 0"> |
 
 ---
 

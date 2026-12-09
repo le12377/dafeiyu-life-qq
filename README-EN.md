@@ -1,33 +1,39 @@
-> English translation of [README.md](README.md) · [中文版](README.md)
->
-> **Quick start (5 minutes):** ① AstrBot → ② LLBot (QQ adapter) → ③ connect a model (DeepSeek, or NVIDIA's free API) → ④ copy `config/` and replace every `<...>` placeholder. Full steps: [docs/setup-EN.md](docs/setup-EN.md) · Ready-made skill package: [skill/dafeiyu-life](skill/dafeiyu-life)
->
-> **One-click starter (zero prerequisites, start here):**
-> - **Stable (`v1.4`)**: [Windows (`dafeiyu-life-qq-win.zip`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Linux (`dafeiyu-life-qq-linux.tar.gz`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Skill Package (`dafeiyu-life-skills.zip`)](https://github.com/le12377/dafeiyu-life-qq/releases/latest)
-> - **Web Control Center (`v1.5-beta.1` Pre-release)**: [GitHub Pre-release](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit Mirror (China)](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [All Releases](https://github.com/le12377/dafeiyu-life-qq/releases)
-> - **Zero prerequisites**: Extract to an ASCII-only path without spaces and double-click `start-web.bat` (`./start-web.sh` on Linux/macOS) for the browser UI, or run `start.bat` / `./start.sh` for the CLI menu — auto-bootstraps `uv` + Python 3.12, SHA-256 verified China mirrors, portable `llama-server` + `bge-m3`, and Windows VC++ 14.40+ auto-fix.
-> - **Auto-wired core**: AstrBot + LLBot (`native` mode by default; add `--llbot-mode direct` for headless pure protocol; both modes need a free Auth Token — register with WeChat at auth.luckylillia.com) + free NVIDIA API (or DeepSeek), with optional Breeze-TTS-2 and ComfyUI.
-> - **Headless / AI Agent deploy**: `./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <main QQ> --bot-qq <bot QQ>`
->
-> Note: NapCat's official repo no longer provides downloadable releases, so fresh installs use LLBot; existing local NapCat installs still work as-is. Always log the bot into a separate spare QQ account — reserve your main QQ for owner/admin only.
-
 <div align="center">
 
 # The Life of Dafeiyu
 
-**Days of bringing the little blue whale from the DeepSeek logo to life inside a real PC**
+**Bring the little blue whale from the DeepSeek logo to life on your PC · Zero-Prerequisite Web Control Center + Full-Stack QQ AI Companion**
 
-<img src="media/%E5%A4%A7%E8%82%A5%E9%B1%BC-%E5%BA%8A%E4%B8%8A%E8%87%AA%E6%8B%8D-2026-11-02.png" width="400" alt="Dafeiyu's self-portrait: blue hair, whale hair clip, half-lying on the bed holding up her phone for a selfie, eyes still not fully awake">
+[Download Web UI `v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit Mirror (China)](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [Stable `v1.4`](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [中文版](README.md) · [10-Chapter Setup Guide](docs/setup-EN.md) · [MIT License](LICENSE)
 
-<sub>Sample image rendered locally with ComfyUI + MOSS-Image (73.71 seconds) · <a href="media/README.md">prompts and generation parameters</a></sub>
+<br>
 
-AstrBot Core · LLBot QQ Adapter · Web Control Center · Local Voice Cloning · Local Image Gen · 1024-dim Memory · Obsidian MCP
+<img src="media/webui-overview.png" width="820" alt="Dafeiyu Integrated Web Control Center Overview">
 
-**New one-click starter package (Dec 2026 update)**
+<sub>Zero-dependency local Web Control Center (`http://127.0.0.1:18520`) built with Python stdlib + vanilla UI · Light/Dark dual themes · Loopback-only</sub>
 
 </div>
 
 ---
+
+### 30-Second Zero-Prerequisite Setup (No Python / Git / Ollama Needed)
+
+- **Windows Browser Control Center**: Download `dafeiyu-life-qq-win.zip` from [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) ([AtomGit Mirror](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)), extract to an **ASCII-only path without spaces** (e.g. `D:\dafeiyu-win`), and double-click **`start-web.bat`** for the 4-step wizard, one-click service control, end-to-end Doctor, and persona DB sync (or `start.bat` for the CLI menu).
+- **Linux / macOS & Headless Servers**: Extract `dafeiyu-life-qq-linux.tar.gz` and run **`./start-web.sh`**, or deploy headlessly via `./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <main QQ> --bot-qq <bot QQ>` (standalone [Agent Skill](skill/dafeiyu-life) `dafeiyu-life-skills.zip` also provided).
+- **Automatic Fallbacks**: Auto-bootstraps `uv` + Python 3.12 if missing; optional China mirrors enforce official SHA-256 checksums for all release binaries; ships portable `llama-server` + `bge-m3` (~418 MB, zero Ollama install); auto-fixes Windows VC++ 14.40+.
+- **QQ Adapter Note**: Defaults to **LLBot** (`native` official QQ bridge or `direct` headless protocol; both require a free Auth Token from [auth.luckylillia.com](https://auth.luckylillia.com); existing local NapCat installs remain reusable). Always use a **spare QQ account** for the bot and keep your main QQ for admin/whitelist only.
+
+| Service Orchestration & Live Logs | End-to-End Doctor (incl. 1024-dim embedding probe) |
+|---|---|
+| <img src="media/webui-services.png" alt="Services 3/3 Healthy"> | <img src="media/webui-doctor.png" alt="Doctor PASS 14 · FAIL 0"> |
+
+---
+
+<div align="center">
+<img src="media/%E5%A4%A7%E8%82%A5%E9%B1%BC-%E5%BA%8A%E4%B8%8A%E8%87%AA%E6%8B%8D-2026-11-02.png" width="320" alt="Dafeiyu's self-portrait: blue hair, whale hair clip, half-lying on the bed holding up her phone for a selfie, eyes still not fully awake">
+
+<sub>Sample image rendered locally with ComfyUI + MOSS-Image (73.71 seconds) · <a href="media/README.md">prompts and generation parameters</a></sub>
+</div>
 
 > Group member: I'm your owner, send me his QQ number<br>
 > Dafeiyu: ?<br>
@@ -48,24 +54,6 @@ The repo provides a zero-prerequisite one-click starter with an integrated Web C
 | See the commands and pitfalls for each step | [docs/install/README.md](docs/install/README.md) |
 | Jump straight to the advanced extensions | Keep reading below |
 | Copy the configs directly | [config/](config/) |
-
----
-
-## Integrated Web Control Center (`v1.5-beta.1`)
-
-Prefer a visual interface over terminal menus and manual JSON edits? **`v1.5-beta.1`** ships an integrated local Web Control Center (`http://127.0.0.1:18520`) built purely on Python's stdlib and zero-build vanilla web assets:
-
-- **One-click zero-prereq launch**: Double-click `start-web.bat` on Windows (or `./start-web.sh` on Linux/macOS) — automatically bootstraps `uv` + standalone Python 3.12 if missing.
-- **7 visual panels**: Overview Dashboard (Light / Dark dual themes), 4-Step Setup Wizard (live SSE progress & log streaming), Service Orchestration (dependency-ordered start/stop, port health checks, on-demand password reveal), Full-Stack Doctor, Persona Studio (direct `data_v4.db` sync), Growth Analytics, and Local Secret Scanner.
-- **Loopback security & China mirrors**: Strictly bound to `127.0.0.1` with per-session CSRF tokens and secret masking; optional China mirrors accelerate GitHub fetches while enforcing official SHA-256 verification for all executable release binaries.
-
-<div align="center">
-<img src="media/webui-overview.png" width="780" alt="Dafeiyu Integrated Web Control Center Overview">
-</div>
-
-| Service Orchestration & Live Logs | End-to-End Doctor (incl. 1024-dim embedding probe) |
-|---|---|
-| <img src="media/webui-services.png" alt="Services 3/3 Healthy"> | <img src="media/webui-doctor.png" alt="Doctor PASS 14 · FAIL 0"> |
 
 ---
 
