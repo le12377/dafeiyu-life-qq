@@ -4,12 +4,12 @@
 
 Corresponding tutorial: [《想给大肥鱼完整的一生？DeepSeek 接入 QQ 零基础教程，让她记住你》](https://www.bilibili.com/video/BV1ZSnU6REuC) · 泽轩604 · 20:18
 
-This document covers **only the video's original flow**, in the order of its ten chapters. Anything the video didn't cover — parts added later — is in [../README-EN.md](../README-EN.md).
+This document covers **only the video's original flow**, in the order of its ten chapters. Additional extensions and the integrated Web Control Center live in [../README-EN.md](../README-EN.md).
 
 Each section follows the same format:
 
 - **Original video flow** — the steps as the video gives them
-- **This machine** — the corresponding values on this machine
+- **Reference config** — corresponding recommended values in this repo's templates
 
 ---
 
@@ -26,11 +26,11 @@ Each section follows the same format:
 7. Wait for the deployment to succeed (it takes a while)
 8. On success it **pops up a set of default backend credentials** → copy them into Notepad
 
-**This machine**
+**Reference config**
 
 | Item | Value |
 |---|---|
-| Install location | `<ASTRBOT_INSTALL>` — the video says the default is fine; this machine moved it to the E: drive |
+| Install location | `<ASTRBOT_INSTALL>` (ASCII-only path without spaces recommended) |
 | Launcher | `astrbot-launcher.exe` |
 | Instance version | **v4.29.4** |
 | Three components | Python **3.10.22** + **3.12.16**, Node **v26.13.0**, uv **0.13.6** |
@@ -49,7 +49,7 @@ Full steps in [install/astrbot.md](install/astrbot.md).
 
 ## Chapter 2 · Installing the QQ Login Tool (NapCat)
 
-> ⚠️ **Note (2026-12-05): the NapCat releases page no longer has any downloadable installers (the release list is empty), so the video flow below can't be followed anymore. New users should use the one-click starter (LLBot, see the [README top](../README-EN.md) / [v1.4 release](https://github.com/le12377/dafeiyu-life-qq/releases)); the rest of this chapter is kept as a record of the original video flow and this machine's actual setup (this machine still runs NapCat.52230.Shell).**
+> ⚠️ **Note: NapCat's releases page no longer provides downloadable installers, so new users should use the one-click starter with LLBot (see [README-EN.md](../README-EN.md) / [Releases](https://github.com/le12377/dafeiyu-life-qq/releases)); the rest of this chapter is kept as a reference for the original video flow and legacy NapCat setups.**
 
 **Original video flow**
 
@@ -62,11 +62,11 @@ Full steps in [install/astrbot.md](install/astrbot.md).
 
 The video specifically notes: **it installs a QQ meant for the alt account, and won't affect the main account you normally keep logged in on this computer**.
 
-**This machine**
+**Reference config**
 
 | Item | Value |
 |---|---|
-| Install location | `NapCat.52230.Shell` on the Desktop (the video suggests the D: drive; this machine put it on the Desktop) |
+| Install location | `<NAPCAT_ROOT>` (ASCII-only path without spaces, e.g. `D:\NapCat`) |
 | Built-in QQ | **9.9.33-52230** |
 | Installer | `NapCatInstaller.exe` |
 | Releases page | https://github.com/NapNeko/NapCatQQ/releases |
@@ -103,13 +103,13 @@ The video's own words: an API key "is like an access card — the program uses i
 
 Doubao voice billing: charged by duration; each voice message is two or three seconds, so it works out to **a few cents**. Downside: generating a voice message takes a bit — about **20+ seconds** of waiting.
 
-**This machine**
+**Reference config**
 
 | Item | Value |
 |---|---|
-| DeepSeek key | Redacted; the endpoint is uniformly written as `<YOUR_API_BASE>` in the configs — replace it with your own |
-| Voice | **Doubao wasn't used**; replaced with local Breeze-TTS-2 — a choice outside the video, see [../README-EN.md](../README-EN.md) |
-| Extra providers | nvidia / openai / anthropic also configured as backups |
+| DeepSeek key | Uses placeholders in config templates; endpoint is `<YOUR_API_BASE>` — replace with your own key and endpoint during setup |
+| Voice | Optionally replaced with local Breeze-TTS-2 (no cloud billing), see [../README-EN.md](../README-EN.md) |
+| Extra providers | nvidia / openai / anthropic backup provider slots are also prepared in the templates |
 
 **Adding a free NVIDIA key (optional):**
 
@@ -168,7 +168,7 @@ Free quota (as published): 40 requests per minute, 10,000 per day.
 8. Type your own password as the reverse WebSocket **token** — this is the passphrase NapCat will need to match later. **Write it down and keep it**
 9. Check everything and click Save → the list will show "大肥鱼 正在运行"
 
-**This machine**
+**Reference config**
 
 `config/astrbot/platform.json`:
 
@@ -201,7 +201,7 @@ The adapter is just named "大肥鱼", and session IDs look like `大肥鱼:Frie
 8. Switch both the **chat model** and the **image description model** to DeepSeek flash
 9. Click the little **floppy-disk icon** in the bottom right to save
 
-**This machine**
+**Reference config**
 
 `config/astrbot/cmd_config.json`, with **7** providers in the pool (5 chat + 1 embedding + 1 voice):
 
@@ -216,7 +216,7 @@ The adapter is just named "大肥鱼", and session IDs look like `大肥鱼:Frie
 | `大肥鱼记忆-本机` | Embedding | For memory, see Chapter 9 |
 | `大肥鱼语音-Breeze` | TTS | For voice, see [../README-EN.md](../README-EN.md) |
 
-The video only teaches "one DeepSeek provider". This machine added three backup routes — nvidia / gpt / claude — and handed the Agent main loop to nemotron on its own. That part is outside the video; see the README.
+The video only teaches "one DeepSeek provider". The reference templates also include backup slots for nvidia / gpt / claude and can route the Agent main loop to NVIDIA's free nemotron model — see the README.
 
 The two nvidia models above use the free NVIDIA API (see the new section in Chapter 3 for the key). Verified 2026-12-02: both models work; the chat model is ultra-550b and the image description model is super-vl-120b; the vision model reasons before answering, so give `max_tokens` 1024.
 
@@ -224,7 +224,7 @@ The two nvidia models above use the free NVIDIA API (see the new section in Chap
 
 ## Chapter 6 · Connecting It All (Log In the Alt Account + Link Up)
 
-> New users: install the QQ adapter with the one-click starter (LLBot, see the note in Chapter 2) before following this chapter; below is the video's NapCat flow plus this machine's actual setup.
+> New users: install the QQ adapter with the one-click starter (LLBot, see the note in Chapter 2) before following this chapter; below is the video's NapCat flow and reference config.
 
 **Original video flow**
 
@@ -251,9 +251,9 @@ The two nvidia models above use the free NVIDIA API (see the new section in Chap
 10. If you can see that line, all three pieces are successfully linked
 11. Send the alt account a casual message from the main account — if it sends and receives normally, the basics work
 
-**This machine**
+**Reference config**
 
-Two ways to connect, pick one; this machine uses **AstrBot as the server, with NapCat connecting to it**. So in this machine's `napcat_protocol_<QQ号>.json`, the network config is **all off**:
+Two ways to connect, pick one; the reference config uses **AstrBot as the server, with the adapter connecting to it**. So in the sample `napcat_protocol_<QQ号>.json`, the network config is **all off**:
 
 ```json
 { "enable": false, "network": { "httpServers": [], "websocketServers": [], "websocketClients": [] } }
@@ -282,7 +282,7 @@ The video's own words: without locking down, "as soon as someone adds the alt ac
 7. Go to "Config File" → open "**Capabilities**" under AI → look at the "Runtime environment" row under "Computer Use"
    - The default is "**No environment allowed**" — that way it can only chat; it can't read files on your computer or run commands
 
-**This machine**
+**Reference config**
 
 `config/astrbot/cmd_config.json`:
 
@@ -291,18 +291,16 @@ The video's own words: without locking down, "as soon as someone adds the alt ac
   "platform_settings": {
     "enable_id_white_list": true,
     "id_whitelist": [
-      "大肥鱼:FriendMessage:<OWNER_QQ>",
-      "大肥鱼:FriendMessage:<GUEST-A>",
-      "大肥鱼:FriendMessage:<GUEST-B>"
+      "大肥鱼:FriendMessage:<OWNER_QQ>"
     ]
   },
   "admins_id": ["<OWNER_QQ>"]
 }
 ```
 
-The video says "the whitelist only takes the main account"; this machine added two visitor accounts — a change made later, see the README.
+By default, the whitelist allows only the admin (owner QQ); additional allowed QQ entries can be appended in the same format if needed.
 
-Computer use on this machine is tiered **by role** (the video says off by default; this machine changed it to tiers):
+Computer use in the template is configured **by role** (disabled for regular members, enabled for admin only):
 
 ```json
 {
@@ -351,12 +349,12 @@ The video author tuned the persona, plugins, sticker packs, and all the paramete
 - Want to hear it sing? **Just ask it to sing**
 - The config pack leaves "**have it post a QQ Zone note by itself every evening**" **off by default**; the docs leave a switch for it if you want it on
 
-**This machine**
+**Reference config**
 
 | Item | Value |
 |---|---|
 | Persona | **3,431 characters**, full text [config/personas/大肥鱼.system_prompt.md](../config/personas/大肥鱼.system_prompt.md) |
-| Sticker packs | The video says two sets, 157 + 174; this machine actually has **3 packs, 763 images** (added the 410-image official pack) |
+| Sticker packs | Supports expanding beyond the video's two sets (157 + 174) with additional sticker packs |
 | Silent hours | **1–7 AM** no proactive messages (same as the video) |
 | Voice | **Switched to local Breeze**, not Doubao (a choice outside the video) |
 
@@ -399,31 +397,15 @@ There's something called an "**embedding model**" — it turns what you say into
 3. **Pick 1 or 2 for the memory step** (if you pick 2, fill in the SiliconFlow key)
 4. This time it's fast — it skips anything already installed on its own
 
-**This machine**
-
-Picked **Option 1** (local Ollama):
-
-```json
-{
-  "id": "大肥鱼记忆-本机",
-  "type": "openai_embedding",
-  "embedding_api_base": "http://127.0.0.1:11434/v1",
-  "embedding_model": "bge-m3",
-  "embedding_dimensions": 1024,
-  "embedding_api_key": "ollama"
-}
-```
+**Reference config**
 
 | Item | Value |
 |---|---|
-| Ollama version | **0.40.14** |
-| Model | `bge-m3`, **1.2 GB**, 1024 dimensions, 8K context |
+| Model | `bge-m3` (1024 dimensions, 8K context; bundled portable `llama-server` is ~418 MB, or ~1.2 GB with Ollama) |
 | Memory plugin | LivingMemory **2.8.2** |
-| Memory volume | 79 episodic memories, 326 atoms, 629 nodes, 2261 edges |
+| Vector indexes | `livingmemory.index` (1024-dim episodic docs) + `livingmemory_graph.index` (1024-dim entity graph) |
 
-This machine's **full pipeline works**: both FAISS indexes are there (`livingmemory.index`, 1024 dims, 79 entries; `livingmemory_graph.index`, 1024 dims, 71 entries), and reverse-solving via `document_vector_provider_fingerprint` confirms they were computed by `大肥鱼记忆-本机` (bge-m3). Ollama is a service in step 5 of the pipeline, and like AstrBot/NapCat/ComfyUI it runs in the background permanently; the installer registers it to auto-start at boot.
-
-Episodic memory stopped for two days, 11-05 and 11-06 daytime, but **another entry was written at 11-06 20:55** (importance 0.78), and the index grew from 70 to 71 in sync — the pipeline is intact. See [memory.md](memory.md), Section 4.
+Once wired, both 1024-dim FAISS indexes connect directly to local `bge-m3` (`大肥鱼记忆-本机`); run the starter's `doctor` command to verify live 1024-dim output from `/v1/embeddings`.
 
 The full pipeline (seven write steps + two read paths) is in [memory.md](memory.md), Section 3.
 
@@ -450,9 +432,9 @@ Once sent, the AI helper operates on your screen.
 
 **You still have to step in manually**: logging into QQ, confirming Windows popups, and the API keys for the open platforms.
 
-**This machine**
+**Reference config**
 
-This archive itself is the product of that "AI helper does it" path — compiled by DeepSeek Harness after reading all the configs on this machine.
+This repo ships ready-to-use automation instructions and an Agent Skill bundle ([../AGENTS.md](../AGENTS.md) and [../skill/dafeiyu-life/SKILL.md](../skill/dafeiyu-life/SKILL.md)) for non-interactive setup and health verification.
 
 ---
 
@@ -504,7 +486,7 @@ Generally **private chats are cheaper**; pulling it into a group or sending it i
 
 The video's ten chapters end here. It stops at "can chat, can remember, has sticker packs, has voice".
 
-This machine later added quite a few things on top — local voice replaced Doubao, local image generation was added, 5 patch plugins were written, the sticker packs grew to 763 images, and the persona was rewritten from the config-pack version into 3,431 characters. **None of that is in the video** — it's all in:
+Additional extensions built on top of the video flow (integrated Web Control Center, local voice, local image generation, 5 patch plugins, and the full 3,431-char persona) are all documented in:
 
 👉 [../README-EN.md](../README-EN.md)
 

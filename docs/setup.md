@@ -2,12 +2,12 @@
 
 对应教程：[《想给大肥鱼完整的一生？DeepSeek 接入 QQ 零基础教程，让她记住你》](https://www.bilibili.com/video/BV1ZSnU6REuC) · 泽轩604 · 20:18
 
-这一份**只写视频原流程**，按它的十章顺序。视频没讲的、你后来自己加的部分，在 [../README.md](../README.md)。
+这一份**只写视频原流程**，按它的十章顺序。视频之外补充的进阶功能与一键 Web 控制台，见 [../README.md](../README.md)。
 
 每节格式统一：
 
 - **视频原流程** —— 照视频原话的步骤
-- **本机实际** —— 这台机器上对应的值
+- **参考配置** —— 本仓配置模板中对应的推荐值
 
 ---
 
@@ -24,11 +24,11 @@
 7. 等部署成功（会花一些时间）
 8. 部署成功会**弹出一组后台默认账号和密码** → 抄到记事本
 
-**本机实际**
+**参考配置**
 
 | 项 | 值 |
 |---|---|
-| 安装位置 | `<ASTRBOT_INSTALL>` —— 视频说用默认即可，本机改到了 E 盘 |
+| 安装位置 | `<ASTRBOT_INSTALL>`（建议选择纯英文无空格路径） |
 | 启动器 | `astrbot-launcher.exe` |
 | 实例版本 | **v4.29.4** |
 | 三个组件 | Python **3.10.22** + **3.12.16**、Node **v26.13.0**、uv **0.13.6** |
@@ -47,7 +47,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 ## 第 2 章 · 装登 QQ 的工具（NapCat）
 
-> ⚠️ **新版说明：NapCat 官方发布页已清空可下载的 Release，按下面视频流程装不下来。新装直接用一键启动包的 LLBot（默认 `native` 模式自动下载官方 QQNT；无头纯协议加 `--llbot-mode direct`；两种模式都要免费 Auth Token，去 auth.luckylillia.com 微信注册申请 API；同时内置绿色版 `llama-server` + `bge-m3`，免装 Ollama；见 [README 顶部](../README.md) / [Releases](https://github.com/le12377/dafeiyu-life-qq/releases)）。本章其余内容保留为视频原流程 + 本机已有 NapCat（NapCat.52230.Shell）的实际记录。**
+> ⚠️ **新版说明：NapCat 官方发布页已清空可下载的 Release，按下面视频流程装不下来。新装直接用一键启动包的 LLBot（默认 `native` 模式自动下载官方 QQNT；无头纯协议加 `--llbot-mode direct`；两种模式都要免费 Auth Token，去 auth.luckylillia.com 微信注册申请 API；同时内置绿色版 `llama-server` + `bge-m3`，免装 Ollama；见 [README 顶部](../README.md) / [Releases](https://github.com/le12377/dafeiyu-life-qq/releases)）。本章其余内容保留为视频原流程与旧版 NapCat 兼容参考。**
 
 **视频原流程**
 
@@ -60,11 +60,11 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 视频特意说：**它装的是给小号专用的 QQ，不会影响你平时电脑挂的大号**。
 
-**本机实际**
+**参考配置**
 
 | 项 | 值 |
 |---|---|
-| 安装位置 | 桌面的 `NapCat.52230.Shell`（视频建议 D 盘，本机放桌面） |
+| 安装位置 | `<NAPCAT_ROOT>`（纯英文无空格目录，如 `D:\NapCat`） |
 | 内置 QQ | **9.9.33-52230** |
 | 安装器 | `NapCatInstaller.exe` |
 | 发布页 | https://github.com/NapNeko/NapCatQQ/releases |
@@ -101,13 +101,13 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 豆包语音的计费：按时长收钱，每回一条语音两三秒，算下来**几分钱**。缺点：发语音时生成会慢一点，大概要等 **20 多秒**。
 
-**本机实际**
+**参考配置**
 
 | 项 | 值 |
 |---|---|
-| DeepSeek key | 已打码；接入地址在配置里统一写成 `<YOUR_API_BASE>`，换成你自己的 |
-| 语音 | **没用豆包**，换成本机 Breeze-TTS-2 —— 这是视频之外的选择，见 [../README.md](../README.md) |
-| 额外接入 | 另配了 nvidia / openai / anthropic 三个供应商做备用 |
+| DeepSeek key | 配置模板中使用占位符；接入地址统一写为 `<YOUR_API_BASE>`，部署时替换为你的真实 Key 与地址 |
+| 语音 | 可选替换为本地 Breeze-TTS-2（免云端计费），见 [../README.md](../README.md) |
+| 额外接入 | 模板同时预留了 nvidia / openai / anthropic 备用供应商位 |
 
 **再加一个免费的 NVIDIA key（可选）：**
 
@@ -166,7 +166,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 8. 反向 WebSocket **token** 自己敲一串密码 → 这是等会儿 NapCat 那边要对的暗号，**记下来保存**
 9. 核对完点保存 → 列表里就会显示「大肥鱼 正在运行」
 
-**本机实际**
+**参考配置**
 
 `config/astrbot/platform.json`：
 
@@ -199,7 +199,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 8. 把**对话模型**和**图片转述模型**全部切成 DeepSeek flash
 9. 点右下角那个**软盘小图标**保存
 
-**本机实际**
+**参考配置**
 
 `config/astrbot/cmd_config.json`，池子里 **7** 个供应商（5 对话 + 1 嵌入 + 1 语音）：
 
@@ -214,7 +214,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 | `大肥鱼记忆-本机` | 嵌入 | 记忆用，见第 9 章 |
 | `大肥鱼语音-Breeze` | TTS | 语音用，见 [../README.md](../README.md) |
 
-视频只教了「一个 DeepSeek 供应商」。本机多配了 nvidia / gpt / claude 三条备用路线，Agent 主循环还单独交给了 nemotron —— 这部分是视频之外，见 README。
+视频只教了「一个 DeepSeek 供应商」。参考配置模板同时预留了 nvidia / gpt / claude 三条备用路线，Agent 主循环也可交给免费的 nemotron 模型 —— 详见 README。
 
 上面两个 nvidia 模型的 key 是免费的 NVIDIA API（申请见第 3 章新增小节）。2026-12-02 实测：两个模型都通；对话模型是 ultra-550b，图片转述模型是 super-vl-120b；视觉模型先推理再回答，`max_tokens` 建议给 1024。
 
@@ -222,7 +222,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 ## 第 6 章 · 连起来（登录小号 + 打通）
 
-> 新用户先按第 2 章的注用一键启动包（LLBot）装好 QQ 协议端再往下走；下面是视频的 NapCat 流程 + 本机实际。
+> 新用户先按第 2 章的注用一键启动包（LLBot）装好 QQ 协议端再往下走；下面是视频的 NapCat 流程与参考配置。
 
 **视频原流程**
 
@@ -249,9 +249,9 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 10. 能看到这一行，三样东西就成功打通了
 11. 拿大号给小号随便发句消息，能正常收发就说明基础成功
 
-**本机实际**
+**参考配置**
 
-两种连法二选一，本机用的是 **AstrBot 侧做服务端、NapCat 主动连**。所以本机的 `napcat_protocol_<QQ号>.json` 里网络配置是**全关**的：
+两种连法二选一，参考配置采用 **AstrBot 侧做服务端、协议端主动连**。所以 `napcat_protocol_<QQ号>.json` 示例里网络配置是**全关**的：
 
 ```json
 { "enable": false, "network": { "httpServers": [], "websocketServers": [], "websocketClients": [] } }
@@ -280,7 +280,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 7. 去「配置文件」→ 点开 AI 下面的「**能力**」→ 看「使用电脑能力」那一栏的「运行环境」
    - 默认是「**不允许任何环境**」—— 这样它就只能聊天，读不了你电脑里的文件、也跑不了命令
 
-**本机实际**
+**参考配置**
 
 `config/astrbot/cmd_config.json`：
 
@@ -289,18 +289,16 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
   "platform_settings": {
     "enable_id_white_list": true,
     "id_whitelist": [
-      "大肥鱼:FriendMessage:<OWNER_QQ>",
-      "大肥鱼:FriendMessage:<GUEST-A>",
-      "大肥鱼:FriendMessage:<GUEST-B>"
+      "大肥鱼:FriendMessage:<OWNER_QQ>"
     ]
   },
   "admins_id": ["<OWNER_QQ>"]
 }
 ```
 
-视频说「白名单只填大号」，本机多了两个访客号 —— 这是你后来自己放开的，见 README。
+白名单默认仅放行管理员（主 QQ），如有需要可按同样格式追加其他允许对话的 QQ 号。
 
-电脑能力本机是**按角色分级**开的（视频说默认全关，本机改成了分级）：
+电脑能力在模板中默认按**角色分级**配置（普通成员全关，仅管理员可用）：
 
 ```json
 {
@@ -349,12 +347,12 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 - 想听它唱歌，**直接让它唱**
 - 配置包**默认没开**「每天晚上让它自己发 QQ 空间记笔记」这个选项，想开的话文档里留了开关
 
-**本机实际**
+**参考配置**
 
 | 项 | 值 |
 |---|---|
 | 人格 | **3431 字**，全文 [config/personas/大肥鱼.system_prompt.md](../config/personas/大肥鱼.system_prompt.md) |
-| 表情包 | 视频说两套 157 + 174，本机实际 **3 包 763 张**（多装了官方包 410 张） |
+| 表情包 | 支持在视频两套（157 + 174）基础上按需扩展更多表情包 |
 | 静默时段 | 凌晨 **1–7 点**不主动（与视频一致） |
 | 语音 | **换成了本机 Breeze**，不是豆包（视频之外的选择） |
 
@@ -397,31 +395,15 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 3. **记忆那一步选 1 或者 2**（选 2 的话把硅基流动的 key 填进去）
 4. 这次会很快，前面装过的东西它会自己直接跳过
 
-**本机实际**
-
-选了**方式一**（本机 Ollama）：
-
-```json
-{
-  "id": "大肥鱼记忆-本机",
-  "type": "openai_embedding",
-  "embedding_api_base": "http://127.0.0.1:11434/v1",
-  "embedding_model": "bge-m3",
-  "embedding_dimensions": 1024,
-  "embedding_api_key": "ollama"
-}
-```
+**参考配置**
 
 | 项 | 值 |
 |---|---|
-| Ollama 版本 | **0.40.14** |
-| 模型 | `bge-m3`，**1.2 GB**，1024 维，8K 上下文 |
+| 模型 | `bge-m3`（1024 维，8K 上下文；一键包内置绿色版 `llama-server` 约 418 MB，也可改用 Ollama 约 1.2 GB） |
 | 记忆插件 | LivingMemory **2.8.2** |
-| 记忆量 | 79 篇情景记忆、326 条原子、629 个节点、2261 条边 |
+| 向量索引 | `livingmemory.index`（1024 维文档检索）+ `livingmemory_graph.index`（1024 维图谱检索） |
 
-本机这套**完整链路是通的**：两个 FAISS 索引都在（`livingmemory.index` 1024 维 79 条、`livingmemory_graph.index` 1024 维 71 条），用 `document_vector_provider_fingerprint` 反解确认是 `大肥鱼记忆-本机`（bge-m3）算的。Ollama 是链路第 5 步的服务，和 AstrBot/NapCat/ComfyUI 一样常驻后台，安装器会注册开机自启。
-
-情景记忆在 11-05 和 11-06 白天停过两天，但 **11-06 20:55 又写了一篇**（重要度 0.78），索引同步从 70 涨到 71，说明链路完整。详见 [memory.md](memory.md) 第 4 节。
+配置对齐后，两个 1024 维 FAISS 索引会自动对接本地 `bge-m3`（`大肥鱼记忆-本机`）服务；使用一键启动包时可直接运行 `doctor` 验证 `/v1/embeddings` 实测返回 1024 维向量。
 
 完整链路（写入七步 + 读取两路）见 [memory.md](memory.md) 第 3 节。
 
@@ -448,9 +430,9 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 **但仍需你手动介入**：登录 QQ、Windows 弹窗确认、开放平台的 API Key。
 
-**本机实际**
+**参考配置**
 
-这一份档案就是「AI 帮手代劳」这条路的产物 —— 由 DeepSeek Harness 读取本机全部配置后整理而成。
+本仓已内置可直接交给 AI Coding Agent 的自动化部署规约与 Skill 包（见 [../AGENTS.md](../AGENTS.md) 与 [../skill/dafeiyu-life/SKILL.md](../skill/dafeiyu-life/SKILL.md)），支持非交互式一键装配与健康体检。
 
 ---
 
@@ -502,7 +484,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 视频的十章到此结束。它停在「能聊、会记、有表情包、有语音」。
 
-这台机器后来又在上面加了不少东西 —— 本地语音换掉了豆包、加了本地生图、写了 5 个补丁插件、把表情包扩到 763 张、把人格从配置包版本改写成 3431 字。这些**都不在视频里**，全部写在：
+本仓在此基础上补充的进阶能力（一体化 Web 控制台、本地语音、本地生图、5 个补丁插件与完整 3431 字人设）全部整理在：
 
 👉 [../README.md](../README.md)
 
