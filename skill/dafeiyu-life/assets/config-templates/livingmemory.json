@@ -23,7 +23,7 @@
     "max_k": 10,
     "importance_weight": 1.0,
     "min_importance_for_retrieval": 0.0,
-    "min_similarity_for_retrieval": 0.2,
+    "min_similarity_for_retrieval": 0.0,
     "recent_memory_count": 2,
     "recent_memory_max_age_hours": 72,
     "memory_type_filter": "all",
@@ -70,7 +70,7 @@
   "agent_tools": {
     "enable_recall_tool": true,
     "enable_agentic_recall_beta": false,
-    "enable_memorize_tool": true,
+    "enable_memorize_tool": false,
     "enable_forget_tool": false,
     "forget_tool_max_memories": 3,
     "forget_tool_cooldown_seconds": 60,
@@ -111,11 +111,11 @@
   },
   "backup_settings": {
     "enabled": true,
-    "keep_days": 30
+    "keep_days": 7
   },
   "forgetting_agent": {
     "auto_cleanup_enabled": true,
-    "auto_archived_enabled": true,
+    "auto_archived_enabled": false,
     "cleanup_days_threshold": 30,
     "cleanup_importance_threshold": 0.3
   },
@@ -127,7 +127,7 @@
     "max_source_messages": 50
   },
   "memory_consolidation": {
-    "enabled": true,
+    "enabled": false,
     "trigger": "daily",
     "granularity": "session",
     "keep_original": "archive",

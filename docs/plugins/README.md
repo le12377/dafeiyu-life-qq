@@ -4,23 +4,7 @@
 
 数据来源：插件目录下每个 `metadata.yaml` 的实测读取，不是从配置文件推的。
 
-## 先说明一个坑
-
-`config/plugins/` 下有 **22** 份配置，但只有 **20** 个插件真正装着。差的那 7 份是**插件被卸载后残留的历史配置**：
-
-| 残留配置 | 状态 |
-|---|---|
-| `astrbot_plugin_emotionai_pro` | **已卸载**，只剩配置 |
-| `astrbot_plugin_bili_downloader` | **已卸载** |
-| `astrbot_plugin_gemini` | **已卸载** |
-| `astrbot_plugin_knowledge_repo_sync` | **已卸载** |
-| `astrbot_plugin_nai_brush` | **已卸载** |
-| `astrbot_plugin_novelai_painter` | **已卸载** |
-| `astrbot_plugin_get_px` | **已卸载** |
-
-> **重要**：这 7 个**不在运行**，也不参与她的行为。本机有一个插件目录叫 `astrbot_plugin_get_px` 被删了但 `plugin_data/` 与 `config/` 都还留着。看到配置不代表在跑——判断「装没装」看 `core/data/plugins/` 下有没有那个目录。
-
-另外 `plugin_data/` 里还有两个**空目录**（`astrbot_plugin_novelai_painter`、`astrbot_plugin_reality_companion_mihome`），也是卸载残留。
+> `config/plugins/` 仅保留当前在跑的 **15** 份插件脱敏配置与清单 `PLUGIN_LIST.json`（另外 5 个插件 `listen_music`、`dafeiyu_clean`、`meme_marker_fix`、`tts_wav_fix`、`local_media_uri` 无需独立配置文件）；历史已卸载插件的残留配置已清理。
 
 ## 20 个在跑的插件
 
@@ -43,15 +27,15 @@
 | `astrbot_plugin_llm_balance` | **大模型余额查询** | v1.4.3 | XTsat | 查余额，不查 key 明文 |
 | `astrbot_plugin_dafeiyu_clean` | **大肥鱼回复防串台** | v0.1.0 | zexuan604 | **推送层**。删掉漏出的内部标签 |
 | `astrbot_plugin_dafeiyu_signature` | **大肥鱼改签名** | v0.1.3 | zexuan604 | 让她自己改 QQ 个性签名 |
-| `astrbot_plugin_meme_marker_fix` | **表情包标记补全** | v0.1.0 | `<SELF>` | **自写**。补全半截表情包标记 |
-| `astrbot_plugin_tts_wav_fix` | **语音时长修正** | v0.2.0 | `<SELF>` | **自写**。修 WAV 头 + 防吞字 |
-| `astrbot_plugin_local_media_uri` | **大语音本地发送** | v0.1.0 | local | **自写**。大语音走本地路径，绕 50MB 上限 |
+| `astrbot_plugin_meme_marker_fix` | **表情包标记补全** | v0.1.0 | le12377 | **自写**。补全半截表情包标记 |
+| `astrbot_plugin_tts_wav_fix` | **语音时长修正** | v0.2.0 | le12377 | **自写**。修 WAV 头 + 防吞字 |
+| `astrbot_plugin_local_media_uri` | **大语音本地发送** | v0.1.0 | le12377 | **自写**。大语音走本地路径，绕 50MB 上限 |
 
 ## 5 个手写插件
 
 这 5 个都是为解决具体故障写的，教程里没有。
 
-### `astrbot_plugin_tts_wav_fix` v0.2.0（你写的）
+### `astrbot_plugin_tts_wav_fix` v0.2.0（本仓作者自写）
 
 **问题**：Breeze 这类流式 TTS 的 WAV 头长度字段是 `0xFFFFFFFF`，QQ 里播放时长乱跳、放一半就停；另外句尾经常提前 EOS，最后一个字被吞。
 
@@ -67,7 +51,7 @@
 
 源码：[`../../config/custom-plugins/astrbot_plugin_local_media_uri/`](../../config/custom-plugins/astrbot_plugin_local_media_uri/)
 
-### `astrbot_plugin_meme_marker_fix` v0.1.0（你写的）
+### `astrbot_plugin_meme_marker_fix` v0.1.0（本仓作者自写）
 
 **问题**：模型偶尔把表情包标记写成半截（`&&happy` 少了收尾 `&&`），QQ 里直接露出标记文字，表情包也发不出去。
 
@@ -115,7 +99,7 @@
    └─ local_media_uri        → 大文件走本地路径
 ```
 
-**注意**：这张图里没有 `emotionai_pro`——它已卸载。好感度实际存在 `self_learning` 的 `user_affections` 表里，见 [setup.md 第 9.6 节](../setup.md#96-好感度她记得你是谁)。
+**注意**：好感度由 `self_learning` 的 `user_affections` 表维护，见 [setup.md](../setup.md)。
 
 ## 配置怎么找
 
