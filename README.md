@@ -4,7 +4,7 @@
 
 **把 DeepSeek 图标上那条蓝色小鲸鱼，真正在电脑里养活 · 零前置一体化 Web 控制台 + QQ AI 伴侣开源全栈方案**
 
-[下载 Web 控制台 `v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit 国内高速下载](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [稳定版 `v1.4`](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [English](README-EN.md) · [十章配置手册](docs/setup.md) · [MIT License](LICENSE)
+[下载 Web 控制台 `v1.5`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit 国内高速下载](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [上一版 `v1.4`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4) · [English](README-EN.md) · [十章配置手册](docs/setup.md) · [MIT License](LICENSE)
 
 <br>
 
@@ -18,7 +18,7 @@
 
 ### 30 秒零前置上手（免预装 Python / Git / Ollama）
 
-- **Windows 图形化控制台**：下载 [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1)（[国内高速镜像](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)）中的 `dafeiyu-life-qq-win.zip`，解压到**纯英文无空格路径**（如 `D:\dafeiyu-win`），直接双击 **`start-web.bat`** 即可在浏览器中完成 4 步向导部署、一键启停、全链路体检与人设同步（也支持双击 `start.bat` 走终端菜单）。
+- **Windows 图形化控制台**：下载 [`v1.5`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1)（[国内高速镜像](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)）中的 `dafeiyu-life-qq-win.zip`，解压到**纯英文无空格路径**（如 `D:\dafeiyu-win`），直接双击 **`start-web.bat`** 即可在浏览器中完成 4 步向导部署、一键启停、全链路体检与人设同步（也支持双击 `start.bat` 走终端菜单）。
 - **Linux / macOS & 无头服务器**：下载 `dafeiyu-life-qq-linux.tar.gz`，桌面端执行 **`./start-web.sh`**，无头服务器或 AI Agent 自动化部署执行 `./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <主QQ> --bot-qq <小号QQ>`（另提供自包含 [Agent Skill 包](skill/dafeiyu-life) `dafeiyu-life-skills.zip`）。
 - **开箱自动补齐**：无 Python 自动引导 `uv` + Python 3.12；勾选「国内镜像」自动多源加速拉取并对可执行发布包强制校验官方 SHA-256；内置绿色版 `llama-server` + `bge-m3`（约 418 MB，免装 Ollama）；Windows 自动补齐 VC++ 14.40+。
 - **QQ 协议端说明**：默认接入 **LLBot**（`native` 桥接官方 QQ / `direct` 无头纯协议，均需前往 [auth.luckylillia.com](https://auth.luckylillia.com) 微信免费申请 Auth Token；已有本机 NapCat 仍可直接复用）。机器人请务必使用**独立小号 QQ**，主号只填进白名单与管理员。
@@ -49,7 +49,7 @@
 
 | 你想 | 去哪 |
 |---|---|
-| 双击打开图形化 Web 控制台 | 下载 [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1)（[AtomGit 镜像](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)），运行 `start-web.bat` / `./start-web.sh` |
+| 双击打开图形化 Web 控制台 | 下载 [`v1.5`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1)（[AtomGit 镜像](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)），运行 `start-web.bat` / `./start-web.sh` |
 | 按十章分步从零装一遍 | [docs/setup.md](docs/setup.md)，完整十章配置手册 |
 | 看每一步的命令和踩坑 | [docs/install/README.md](docs/install/README.md) |
 | 直接看进阶扩展部分 | 接着往下读 |
