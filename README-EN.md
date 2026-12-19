@@ -4,7 +4,7 @@
 
 **Bring the little blue whale from the DeepSeek logo to life on your PC · Zero-Prerequisite Web Control Center + Full-Stack QQ AI Companion**
 
-[Download Web UI `v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit Mirror (China)](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [Stable `v1.4`](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [中文版](README.md) · [10-Chapter Setup Guide](docs/setup-EN.md) · [MIT License](LICENSE)
+[Download Web UI `v1.5`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit Mirror (China)](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [Previous `v1.4`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4) · [中文版](README.md) · [10-Chapter Setup Guide](docs/setup-EN.md) · [MIT License](LICENSE)
 
 <br>
 
@@ -18,7 +18,7 @@
 
 ### 30-Second Zero-Prerequisite Setup (No Python / Git / Ollama Needed)
 
-- **Windows Browser Control Center**: Download `dafeiyu-life-qq-win.zip` from [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) ([AtomGit Mirror](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)), extract to an **ASCII-only path without spaces** (e.g. `D:\dafeiyu-win`), and double-click **`start-web.bat`** for the 4-step wizard, one-click service control, end-to-end Doctor, and persona DB sync (or `start.bat` for the CLI menu).
+- **Windows Browser Control Center**: Download `dafeiyu-life-qq-win.zip` from [`v1.5`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) ([AtomGit Mirror](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)), extract to an **ASCII-only path without spaces** (e.g. `D:\dafeiyu-win`), and double-click **`start-web.bat`** for the 4-step wizard, one-click service control, end-to-end Doctor, and persona DB sync (or `start.bat` for the CLI menu).
 - **Linux / macOS & Headless Servers**: Extract `dafeiyu-life-qq-linux.tar.gz` and run **`./start-web.sh`**, or deploy headlessly via `./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <main QQ> --bot-qq <bot QQ>` (standalone [Agent Skill](skill/dafeiyu-life) `dafeiyu-life-skills.zip` also provided).
 - **Automatic Fallbacks**: Auto-bootstraps `uv` + Python 3.12 if missing; optional China mirrors enforce official SHA-256 checksums for all release binaries; ships portable `llama-server` + `bge-m3` (~418 MB, zero Ollama install); auto-fixes Windows VC++ 14.40+.
 - **QQ Adapter Note**: Defaults to **LLBot** (`native` official QQ bridge or `direct` headless protocol; both require a free Auth Token from [auth.luckylillia.com](https://auth.luckylillia.com); existing local NapCat installs remain reusable). Always use a **spare QQ account** for the bot and keep your main QQ for admin/whitelist only.
@@ -49,7 +49,7 @@ The repo provides a zero-prerequisite one-click starter with an integrated Web C
 
 | What you want | Where to go |
 |---|---|
-| Launch the browser Web Control Center | Download [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) ([AtomGit Mirror](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)) and run `start-web.bat` / `./start-web.sh` |
+| Launch the browser Web Control Center | Download [`v1.5`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) ([AtomGit Mirror](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)) and run `start-web.bat` / `./start-web.sh` |
 | Step-by-step 10-chapter setup guide | [docs/setup-EN.md](docs/setup-EN.md) |
 | See the commands and pitfalls for each step | [docs/install/README.md](docs/install/README.md) |
 | Jump straight to the advanced extensions | Keep reading below |
